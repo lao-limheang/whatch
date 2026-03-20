@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ចូលប្រើប្រាស់ - Aniwave</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&family=Inter:wght@300;400;600;800&display=swap');
+        
+        :root {
+            --primary: #dc2626;
+            --primary-hover: #b91c1c;
+            --bg-dark: #050505;
+            --card-bg: #0a0a0a;
+        }
+
+        body { 
+            font-family: 'Kantumruy Pro', 'Inter', sans-serif; 
+            background-color: var(--bg-dark);
+            color: white;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 50% 50%, #1a0505 0%, #050505 100%);
+        }
+
+        .glass-card {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+        }
+
+        .input-style {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .input-style:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px -5px rgba(220, 38, 38, 0.4);
+        }
+
+        .left-side {
+            background: linear-gradient(135deg, #991b1b 0%, #450a0a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-side::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            opacity: 0.1;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Custom Alert Modal Style */
+        #customAlert {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6">
+
+    <main class="container max-w-5xl glass-card rounded-[2rem] flex flex-col md:flex-row overflow-hidden w-full h-full min-h-[600px]">
+        
+        <!-- ចំហៀងឆ្វេង: Branding -->
+        <section class="left-side w-full md:w-5/12 p-10 flex flex-col justify-between text-white">
+            <div class="logo-area">
+                <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center font-black text-red-700 italic text-3xl shadow-2xl">A</div>
+            </div>
+            <div class="content-area relative z-10">
+                <h2 class="text-5xl font-black italic tracking-tighter mb-4">ANIWAVE</h2>
+                <div class="h-1 w-20 bg-white/30 mb-6 rounded-full"></div>
+                <p class="text-red-100 text-lg font-light leading-relaxed">
+                    ចូលរួមជាមួយសហគមន៍អានីមេដ៏ធំជាងគេបំផុត។ ទស្សនាភាពយន្តល្បីៗដោយសេរី។
+                </p>
+            </div>
+            <div class="footer-area text-xs text-white/40">
+                © 2026 ANIWAVE. រក្សាសិទ្ធិគ្រប់យ៉ាង។
+            </div>
+        </section>
+
+        <!-- ចំហៀងស្តាំ: Login Form -->
+        <section class="right-side w-full md:w-7/12 p-8 sm:p-14 flex flex-col justify-center">
+            <header class="mb-10">
+                <h1 class="text-4xl font-bold mb-2">រីករាយដែលបានជួបអ្នកវិញ</h1>
+                <p class="text-gray-400">សូមបញ្ចូលអ៊ីមែល និងលេខសម្ងាត់ដើម្បីបន្ត</p>
+            </header>
+
+            <form id="loginForm" class="space-y-5">
+                <div class="relative">
+                    <i data-lucide="mail" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500"></i>
+                    <input type="email" id="email" placeholder="អ៊ីមែល" required 
+                        class="input-style w-full pl-12 pr-4 py-4 rounded-xl outline-none text-white">
+                </div>
+
+                <div class="relative">
+                    <i data-lucide="lock" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500"></i>
+                    <input type="password" id="password" placeholder="លេខសម្ងាត់" required 
+                        class="input-style w-full pl-12 pr-12 py-4 rounded-xl outline-none text-white">
+                    <button type="button" id="togglePassword" class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white transition">
+                        <i data-lucide="eye" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div class="flex justify-between items-center text-sm">
+                    <label class="flex items-center gap-2 cursor-pointer group">
+                        <input type="checkbox" class="w-4 h-4 rounded border-gray-700 bg-gray-900 checked:bg-red-600 focus:ring-red-600 transition">
+                        <span class="text-gray-400 group-hover:text-gray-200 transition">ចងចាំខ្ញុំ</span>
+                    </label>
+                    <a href="#" class="text-red-500 font-semibold hover:text-red-400 transition">ភ្លេចលេខសម្ងាត់?</a>
+                </div>
+
+                <button type="submit" class="btn-primary w-full py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-2 mt-4">
+                    <span>ចូលប្រើប្រាស់</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </form>
+
+            <div class="divider flex items-center gap-4 my-8 text-xs font-bold text-gray-600 uppercase tracking-widest">
+                ឬបន្តជាមួយ
+            </div>
+
+            <button id="googleBtn" class="w-full py-4 bg-white hover:bg-gray-100 text-black rounded-xl font-bold flex items-center justify-center gap-3 transition-all transform active:scale-95 shadow-lg">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/pjax/google.png" class="w-5 h-5">
+                <span>ចូលតាមរយៈ Google</span>
+            </button>
+
+            <footer class="mt-10 text-center">
+                <p class="text-gray-500">
+                    មិនទាន់មានគណនី? 
+                    <a href="register.html" class="text-red-500 font-bold ml-1 hover:underline underline-offset-4">ចុះឈ្មោះឥឡូវនេះ</a>
+                </p>
+            </footer>
+        </section>
+    </main>
+
+    <!-- Custom Alert Modal -->
+    <div id="customAlert">
+        <div class="glass-card p-8 rounded-3xl max-w-xs w-full text-center space-y-6 border border-red-500/20">
+            <div class="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mx-auto">
+                <i data-lucide="user-x" class="w-8 h-8 text-red-500"></i>
+            </div>
+            <div>
+                <h3 class="text-xl font-bold mb-2">មិនទាន់មានគណនី!</h3>
+                <p class="text-gray-400 text-sm">អ៊ីមែលនេះមិនទាន់បានចុះឈ្មោះក្នុងប្រព័ន្ធរបស់យើងទេ។ តើអ្នកចង់ចុះឈ្មោះឥឡូវនេះទេ?</p>
+            </div>
+            <div class="flex flex-col gap-2">
+                <a href="register.html" class="btn-primary py-3 rounded-xl font-bold">ចុះឈ្មោះឥឡូវនេះ</a>
+                <button onclick="closeAlert()" class="py-3 text-gray-500 font-bold hover:text-white transition">បោះបង់</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDFo8hcoCKOvbxnu7fUA3O_O8GDLwyY9YA",
+            authDomain: "aniwave-2026.firebaseapp.com",
+            projectId: "aniwave-2026",
+            storageBucket: "aniwave-2026.firebasestorage.app",
+            messagingSenderId: "239171057133",
+            appId: "1:239171057133:web:3d2824ebdd1cbd880c23e4"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
+
+        // Check login state
+        onAuthStateChanged(auth, (user) => {
+            if (user) window.location.href = 'home.html';
+        });
+
+        // Toggle Password
+        const togglePass = document.getElementById('togglePassword');
+        const passInput = document.getElementById('password');
+        togglePass.onclick = () => {
+            const isPass = passInput.type === 'password';
+            passInput.type = isPass ? 'text' : 'password';
+            togglePass.innerHTML = `<i data-lucide="${isPass ? 'eye-off' : 'eye'}" class="w-5 h-5"></i>`;
+            lucide.createIcons();
+        };
+
+        // Custom Alert Logic
+        window.showAlert = () => document.getElementById('customAlert').style.display = 'flex';
+        window.closeAlert = () => document.getElementById('customAlert').style.display = 'none';
+
+        // Login Handler
+        document.getElementById('loginForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+            } catch (err) {
+                console.error(err.code);
+                // ប្រសិនបើកូដកំហុសបង្ហាញថា មិនមានអ្នកប្រើប្រាស់ (User not found)
+                if (err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') {
+                    showAlert();
+                } else {
+                    alert("កំហុស៖ " + err.message);
+                }
+            }
+        };
+
+        // Google Login
+        document.getElementById('googleBtn').onclick = async () => {
+            try {
+                await signInWithPopup(auth, provider);
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        lucide.createIcons();
+    </script>
+</body>
+</html>

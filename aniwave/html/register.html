@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ចុះឈ្មោះ - Aniwave</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;600;700&family=Inter:wght@300;400;600;800&display=swap');
+        
+        :root {
+            --primary: #dc2626;
+            --primary-hover: #b91c1c;
+            --bg-dark: #050505;
+        }
+
+        body { 
+            font-family: 'Kantumruy Pro', 'Inter', sans-serif; 
+            background-color: var(--bg-dark);
+            color: white;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 50% 50%, #1a0505 0%, #050505 100%);
+        }
+
+        .glass-card {
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+        }
+
+        .input-style {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .input-style:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .left-side {
+            background: linear-gradient(135deg, #991b1b 0%, #450a0a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .divider::before, .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="p-4 sm:p-6">
+
+    <main class="container max-w-5xl glass-card rounded-[2rem] flex flex-col md:flex-row overflow-hidden w-full h-full min-h-[650px]">
+        
+        <section class="left-side w-full md:w-5/12 p-10 flex flex-col justify-between text-white">
+            <div class="logo-area">
+                <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center font-black text-red-700 italic text-3xl shadow-2xl">A</div>
+            </div>
+            <div class="content-area relative z-10">
+                <h2 class="text-5xl font-black italic tracking-tighter mb-4">ANIWAVE</h2>
+                <div class="h-1 w-20 bg-white/30 mb-6 rounded-full"></div>
+                <p class="text-red-100 text-lg font-light leading-relaxed">
+                    បង្កើតគណនីឥឡូវនេះ ដើម្បីទទួលបានបទពិសោធន៍ទស្សនាដ៏អស្ចារ្យ។
+                </p>
+            </div>
+            <div class="footer-area text-xs text-white/40">
+                © 2026 ANIWAVE. រក្សាសិទ្ធិគ្រប់យ៉ាង។
+            </div>
+        </section>
+
+        <section class="right-side w-full md:w-7/12 p-8 sm:p-14 flex flex-col justify-center">
+            <header class="mb-8">
+                <h1 class="text-4xl font-bold mb-2">បង្កើតគណនី</h1>
+                <p class="text-gray-400">បំពេញព័ត៌មានខាងក្រោមដើម្បីចាប់ផ្តើម</p>
+            </header>
+
+            <form id="registerForm" class="space-y-4">
+                <div class="relative">
+                    <i data-lucide="user" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500"></i>
+                    <input type="text" id="username" placeholder="ឈ្មោះអ្នកប្រើ" required 
+                        class="input-style w-full pl-12 pr-4 py-4 rounded-xl outline-none text-white">
+                </div>
+
+                <div class="relative">
+                    <i data-lucide="mail" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500"></i>
+                    <input type="email" id="email" placeholder="អ៊ីមែល" required 
+                        class="input-style w-full pl-12 pr-4 py-4 rounded-xl outline-none text-white">
+                </div>
+
+                <div class="relative">
+                    <i data-lucide="lock" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500"></i>
+                    <input type="password" id="password" placeholder="លេខសម្ងាត់" required 
+                        class="input-style w-full pl-12 pr-12 py-4 rounded-xl outline-none text-white">
+                </div>
+
+                <div class="relative">
+                    <i data-lucide="shield-check" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-500"></i>
+                    <input type="password" id="confirmPassword" placeholder="បញ្ជាក់លេខសម្ងាត់" required 
+                        class="input-style w-full pl-12 pr-12 py-4 rounded-xl outline-none text-white">
+                </div>
+
+                <div class="flex items-start gap-3 text-sm py-2">
+                    <input type="checkbox" id="terms" required class="mt-1 accent-red-600">
+                    <label for="terms" class="text-gray-400">
+                        ខ្ញុំយល់ព្រមទៅនឹង <a href="#" class="text-red-500 hover:underline">លក្ខខណ្ឌប្រើប្រាស់</a> និង <a href="#" class="text-red-500 hover:underline">គោលការណ៍ឯកជនភាព</a>
+                    </label>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn-primary w-full py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-2">
+                    <span>ចុះឈ្មោះឥឡូវនេះ</span>
+                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </button>
+            </form>
+
+            <div class="divider flex items-center gap-4 my-6 text-xs font-bold text-gray-600 uppercase tracking-widest">
+                ឬបន្តជាមួយ
+            </div>
+
+            <button id="googleBtn" class="w-full py-4 bg-white hover:bg-gray-100 text-black rounded-xl font-bold flex items-center justify-center gap-3 transition-all transform active:scale-95 shadow-lg">
+                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/pjax/google.png" class="w-5 h-5">
+                <span>ចុះឈ្មោះតាម Google</span>
+            </button>
+
+            <footer class="mt-8 text-center">
+                <p class="text-gray-500">
+                    មានគណនីរួចហើយ? 
+                    <a href="login.html" class="text-red-500 font-bold ml-1 hover:underline">ចូលប្រើប្រាស់</a>
+                </p>
+            </footer>
+        </section>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, updateProfile } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        // បន្ថែម Firestore
+        import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDFo8hcoCKOvbxnu7fUA3O_O8GDLwyY9YA",
+            authDomain: "aniwave-2026.firebaseapp.com",
+            projectId: "aniwave-2026",
+            storageBucket: "aniwave-2026.firebasestorage.app",
+            messagingSenderId: "239171057133",
+            appId: "1:239171057133:web:3d2824ebdd1cbd880c23e4"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app); // បង្កើត Database Instance
+        const provider = new GoogleAuthProvider();
+
+        const registerForm = document.getElementById('registerForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // មុខងាររក្សាទុកទិន្នន័យទៅ Firestore
+        async function saveUserToFirestore(user, customUsername) {
+            const userRef = doc(db, "users", user.uid);
+            await setDoc(userRef, {
+                uid: user.uid,
+                username: customUsername || user.displayName || "អ្នកប្រើប្រាស់",
+                email: user.email,
+                photoURL: user.photoURL || "",
+                createdAt: serverTimestamp(),
+                role: "user" // កំណត់ Role ជា user ជាលំនាំដើម
+            }, { merge: true });
+        }
+
+        registerForm.onsubmit = async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                alert("លេខសម្ងាត់មិនស៊ីគ្នាទេ!");
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerText = "កំពុងរក្សាទុកទិន្នន័យ...";
+
+            try {
+                // ១. ចុះឈ្មោះក្នុង Auth
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+                
+                // ២. បន្ថែមឈ្មោះក្នុង Auth Profile
+                await updateProfile(user, { displayName: username });
+
+                // ៣. រក្សាទុកក្នុង Firestore ដើម្បីឱ្យ Admin មើលឃើញ
+                await saveUserToFirestore(user, username);
+                
+                alert("ការចុះឈ្មោះជោគជ័យ!");
+                window.location.href = 'home.html';
+            } catch (err) {
+                alert("កំហុស៖ " + err.message);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<span>ចុះឈ្មោះឥឡូវនេះ</span><i data-lucide="arrow-right" class="w-5 h-5"></i>`;
+                lucide.createIcons();
+            }
+        };
+
+        document.getElementById('googleBtn').onclick = async () => {
+            try {
+                const result = await signInWithPopup(auth, provider);
+                // រក្សាទុកទិន្នន័យ Google User ទៅ Firestore ដែរ
+                await saveUserToFirestore(result.user);
+                window.location.href = 'home.html';
+            } catch (err) {
+                console.error(err);
+            }
+        };
+
+        lucide.createIcons();
+    </script>
+</body>
+</html>

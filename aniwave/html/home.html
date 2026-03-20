@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aniwave — Premium Anime Streaming</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --red:#ff2d2d;--red2:rgba(255,45,45,0.15);--red3:rgba(255,45,45,0.06);
+  --bg:#040408;--s1:#0c0c14;--s2:#13131f;--s3:#1a1a28;
+  --bd:rgba(255,255,255,0.07);--bd2:rgba(255,255,255,0.12);
+  --mt:#3a3a5a;--mt2:#4a4a6a;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:#fff;overflow-x:hidden;min-height:100vh;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:var(--mt);border-radius:3px;}
+img{display:block;}
+button,select,input,textarea{font-family:'Outfit',sans-serif;}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:300;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:rgba(4,4,8,0.94);backdrop-filter:blur(24px);border-bottom:1px solid var(--bd);}
+.nav-logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-box{width:36px;height:36px;background:var(--red);border-radius:10px;display:flex;align-items:center;justify-content:center;transform:rotate(5deg);transition:transform .3s;flex-shrink:0;}
+.nav-logo:hover .logo-box{transform:rotate(0);}
+.logo-box svg{width:18px;height:18px;fill:#fff;color:#fff;}
+.logo-word{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:3px;}
+.logo-dot{color:var(--red);}
+.nav-links{display:flex;gap:2px;list-style:none;}
+.nl{font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--mt2);cursor:pointer;padding:8px 14px;border-radius:10px;transition:all .2s;position:relative;}
+.nl:hover,.nl.active{color:#fff;background:rgba(255,255,255,.04);}
+.nl.active::after{content:'';position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:14px;height:2px;background:var(--red);border-radius:2px;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.sw{position:relative;}
+.sw svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--mt2);pointer-events:none;}
+.si{background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:9px 14px 9px 36px;font-size:12px;color:#fff;width:148px;outline:none;transition:all .4s;}
+.si:focus{width:230px;border-color:rgba(255,45,45,.35);background:var(--s1);}
+.si::placeholder{color:var(--mt2);}
+.btn-login{background:var(--red);color:#fff;border:none;border-radius:11px;padding:9px 20px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;transition:all .2s;box-shadow:0 4px 16px rgba(255,45,45,.25);}
+.btn-login:hover{background:#ff4a4a;transform:translateY(-1px);}
+.upill{display:none;align-items:center;gap:8px;background:var(--s2);border:1px solid var(--bd);border-radius:100px;padding:5px 14px 5px 5px;cursor:pointer;transition:all .2s;}
+.upill:hover{border-color:var(--red);}
+.upill img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,45,45,.3);}
+.upill-name{font-size:12px;font-weight:700;}
+.hbg{display:none;background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:8px;color:rgba(255,255,255,.7);align-items:center;justify-content:center;}
+.hbg svg{width:18px;height:18px;}
+.lang-btn{display:flex;align-items:center;gap:5px;background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:7px 12px;font-size:11px;font-weight:700;color:#fff;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.lang-btn:hover{border-color:var(--red);background:var(--s1);}
+
+/* Mobile Nav */
+.mnav{position:fixed;top:68px;left:0;right:0;z-index:290;background:rgba(4,4,8,.98);backdrop-filter:blur(30px);border-bottom:1px solid var(--bd);padding:14px;display:none;flex-direction:column;gap:4px;}
+.mnav.open{display:flex;}
+.mni{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--mt2);padding:12px 16px;border-radius:12px;cursor:pointer;transition:all .2s;border:1px solid transparent;}
+.mni:hover,.mni.active{color:#fff;background:var(--s2);border-color:var(--bd);}
+
+/* VIEWS */
+.view{display:none;}
+.view.active{display:block;}
+
+/* HERO */
+.hero{position:relative;height:90vh;min-height:520px;overflow:hidden;}
+.hbg-img{position:absolute;inset:0;background-size:cover;background-position:center;transition:all 1.2s ease;}
+.hg1{position:absolute;inset:0;background:linear-gradient(100deg,rgba(4,4,8,1) 0%,rgba(4,4,8,.82) 38%,rgba(4,4,8,.2) 70%,transparent 100%);}
+.hg2{position:absolute;bottom:0;left:0;right:0;height:280px;background:linear-gradient(to top,var(--bg),transparent);}
+.hcont{position:absolute;bottom:100px;left:48px;max-width:560px;}
+.hbadge{display:inline-flex;align-items:center;gap:7px;background:var(--red2);border:1px solid rgba(255,45,45,.3);border-radius:100px;padding:5px 13px;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:18px;}
+.pulse{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.7);}}
+.htitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(54px,7vw,92px);line-height:.92;letter-spacing:2px;margin-bottom:16px;}
+.htitle span{color:var(--red);}
+.hdesc{font-size:14px;font-weight:400;color:rgba(255,255,255,.5);line-height:1.75;margin-bottom:28px;max-width:420px;}
+.hmeta{display:flex;align-items:center;gap:18px;margin-bottom:28px;}
+.hm{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;color:rgba(255,255,255,.35);}
+.hm svg{width:12px;height:12px;}
+.hm.gold{color:#f5c518;}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap;}
+.bplay{display:flex;align-items:center;gap:9px;background:var(--red);color:#fff;border:none;border-radius:13px;padding:14px 28px;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;transition:all .25s;box-shadow:0 8px 28px rgba(255,45,45,.3);}
+.bplay:hover{background:#ff4a4a;transform:translateY(-2px);box-shadow:0 14px 36px rgba(255,45,45,.4);}
+.bplay svg{width:15px;height:15px;fill:currentColor;}
+.bmore{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.08);backdrop-filter:blur(20px);color:#fff;border:1px solid rgba(255,255,255,.13);border-radius:13px;padding:14px 24px;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;transition:all .25s;}
+.bmore:hover{background:rgba(255,255,255,.14);}
+.bmore svg{width:15px;height:15px;}
+.hthumbs{position:absolute;right:48px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;}
+.hthumb{width:72px;height:100px;border-radius:13px;overflow:hidden;cursor:pointer;opacity:.35;border:2px solid transparent;transition:all .3s;}
+.hthumb.active,.hthumb:hover{opacity:1;border-color:var(--red);transform:scale(1.06);}
+.hthumb img{width:100%;height:100%;object-fit:cover;}
+
+/* SECTION */
+.section{padding:0 48px 60px;}
+.shead{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px;}
+.stitle{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;display:flex;align-items:center;gap:12px;}
+.stitle::before{content:'';display:block;width:4px;height:28px;background:var(--red);border-radius:3px;}
+.ftabs{display:flex;gap:7px;flex-wrap:wrap;}
+.ftab{padding:7px 16px;border-radius:9px;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;border:1px solid var(--bd);color:var(--mt2);background:transparent;transition:all .2s;}
+.ftab.active,.ftab:hover{background:var(--red);color:#fff;border-color:var(--red);}
+
+/* GRID */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:18px;}
+.card{cursor:pointer;position:relative;}
+.card-in{aspect-ratio:2/3;border-radius:16px;overflow:hidden;background:var(--s2);border:1px solid var(--bd);position:relative;transition:all .4s cubic-bezier(.4,0,.2,1);}
+.card:hover .card-in{transform:translateY(-7px) scale(1.025);border-color:rgba(255,45,45,.3);box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 0 1px rgba(255,45,45,.1);}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .5s;}
+.card:hover img{transform:scale(1.07);}
+.card-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,transparent 55%);opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center;}
+.card:hover .card-ov{opacity:1;}
+.pring{width:48px;height:48px;background:rgba(255,45,45,.88);border-radius:50%;display:flex;align-items:center;justify-content:center;transform:scale(.65);transition:transform .3s;box-shadow:0 0 28px rgba(255,45,45,.5);}
+.card:hover .pring{transform:scale(1);}
+.pring svg{width:18px;height:18px;fill:#fff;color:#fff;margin-left:2px;}
+.chd{position:absolute;bottom:10px;left:10px;background:rgba(0,0,0,.65);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);border-radius:5px;padding:2px 7px;font-size:8px;font-weight:800;letter-spacing:1px;color:#0f0;}
+.fbtn{position:absolute;top:9px;right:9px;width:30px;height:30px;background:rgba(0,0,0,.6);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;transition:all .2s;z-index:2;}
+.fbtn:hover{background:var(--red);border-color:var(--red);transform:scale(1.1);}
+.fbtn svg{width:13px;height:13px;}
+.cinfo{margin-top:10px;}
+.ctitle{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s;}
+.card:hover .ctitle{color:var(--red);}
+.cmeta{display:flex;justify-content:space-between;margin-top:3px;}
+.ctype{font-size:9px;font-weight:700;color:var(--mt2);text-transform:uppercase;letter-spacing:1px;}
+.cep{font-size:9px;font-weight:600;color:var(--mt);}
+
+/* PAGE WRAP */
+.pwrap{padding:100px 48px 80px;}
+.ptitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(40px,6vw,72px);letter-spacing:3px;line-height:1;margin-bottom:10px;}
+.psub{font-size:13px;color:var(--mt2);max-width:480px;line-height:1.7;margin-bottom:36px;}
+
+/* STUDIO */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
+.scard{background:var(--s1);border:1px solid var(--bd);border-radius:22px;padding:28px;cursor:pointer;transition:all .3s;}
+.scard:hover{border-color:rgba(255,45,45,.25);transform:translateY(-4px);box-shadow:0 20px 48px rgba(0,0,0,.4);}
+.sicon{width:46px;height:46px;background:var(--red2);border:1px solid rgba(255,45,45,.2);border-radius:13px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--red);margin-bottom:18px;}
+.sname{font-family:'Bebas Neue',sans-serif;font-size:21px;letter-spacing:2px;margin-bottom:7px;transition:color .2s;}
+.scard:hover .sname{color:var(--red);}
+.sdesc{font-size:12px;color:var(--mt2);line-height:1.7;margin-bottom:14px;}
+.spill{display:inline-block;background:var(--s2);border:1px solid var(--bd);border-radius:100px;padding:4px 12px;font-size:10px;font-weight:700;color:var(--mt2);}
+.sbar{position:relative;max-width:400px;margin-bottom:36px;}
+.sbar svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--mt2);}
+.sbar input{width:100%;background:var(--s1);border:1px solid var(--bd);border-radius:13px;padding:12px 16px 12px 42px;font-size:13px;color:#fff;outline:none;transition:border-color .2s;}
+.sbar input:focus{border-color:rgba(255,45,45,.4);}
+.sbar input::placeholder{color:var(--mt2);}
+
+/* ABOUT */
+.about-hero{text-align:center;padding:120px 48px 80px;position:relative;overflow:hidden;}
+.about-hero::before{content:'ANIWAVE';position:absolute;font-family:'Bebas Neue',sans-serif;font-size:clamp(80px,18vw,240px);color:rgba(255,45,45,.03);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;letter-spacing:10px;}
+.abadge{display:inline-flex;align-items:center;gap:8px;background:var(--red2);border:1px solid rgba(255,45,45,.25);border-radius:100px;padding:6px 16px;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:24px;}
+.atitle{font-family:'Bebas Neue',sans-serif;font-size:clamp(52px,9vw,120px);letter-spacing:4px;line-height:.9;margin-bottom:20px;}
+.adesc{font-size:16px;color:rgba(255,255,255,.5);max-width:600px;margin:0 auto 48px;line-height:1.8;}
+.astats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-bottom:80px;}
+.astat{text-align:center;}
+.astat-num{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--red);letter-spacing:2px;}
+.astat-lbl{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--mt2);}
+.acards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;padding:0 48px 80px;}
+.acard{background:var(--s1);border:1px solid var(--bd);border-radius:22px;padding:32px;transition:all .3s;}
+.acard:hover{border-color:rgba(255,45,45,.2);transform:translateY(-3px);}
+.aicon{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;margin-bottom:18px;}
+.aicon svg{width:20px;height:20px;}
+.acard h3{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;margin-bottom:10px;}
+.acard p{font-size:13px;color:var(--mt2);line-height:1.7;}
+.team-sec{padding:0 48px 80px;}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;}
+.tcard{background:var(--s1);border:1px solid var(--bd);border-radius:22px;padding:28px;text-align:center;transition:all .3s;}
+.tcard:hover{border-color:rgba(255,45,45,.2);transform:translateY(-3px);}
+.tav{width:72px;height:72px;border-radius:50%;background:var(--red2);border:2px solid rgba(255,45,45,.2);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--red);}
+.tname{font-weight:800;font-size:14px;margin-bottom:4px;}
+.trole{font-size:11px;color:var(--mt2);font-weight:600;}
+
+/* EMPTY */
+.empty{text-align:center;padding:100px 20px;display:none;}
+.eicon{width:64px;height:64px;background:var(--s2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+.eicon svg{width:28px;height:28px;color:var(--mt);}
+.etitle{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:2px;margin-bottom:8px;color:var(--mt);}
+.esub{font-size:12px;color:var(--mt);font-weight:600;letter-spacing:1px;text-transform:uppercase;}
+
+/* OVERLAY / POPUP */
+.overlay{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.82);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:16px;}
+.overlay.open{display:flex;}
+.popup{background:var(--s1);border:1px solid var(--bd2);border-radius:28px;width:100%;animation:popIn .35s cubic-bezier(.34,1.56,.64,1);}
+@keyframes popIn{from{opacity:0;transform:scale(.9) translateY(16px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:22px 26px;border-bottom:1px solid var(--bd);}
+.ph-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;}
+.pclose{width:34px;height:34px;background:var(--s2);border:1px solid var(--bd);border-radius:9px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--mt2);transition:all .2s;}
+.pclose:hover{background:var(--red2);color:var(--red);border-color:rgba(255,45,45,.3);}
+.pclose svg{width:15px;height:15px;}
+.pbody{padding:26px;}
+.ptabs{display:flex;gap:4px;background:var(--s2);border-radius:12px;padding:4px;margin-bottom:22px;}
+.ptab-btn{flex:1;padding:9px;border-radius:9px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;border:none;background:transparent;color:var(--mt2);transition:all .2s;}
+.ptab-btn.active{background:var(--s1);color:#fff;border:1px solid var(--bd);}
+
+/* Profile popup content */
+.av-ring{width:88px;height:88px;border-radius:22px;background:conic-gradient(var(--red),#ff6b35,var(--red));padding:3px;margin:0 auto 6px;}
+.av-inner{width:100%;height:100%;border-radius:20px;overflow:hidden;background:var(--s1);}
+.av-inner img{width:100%;height:100%;object-fit:cover;}
+.pn-big{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;text-align:center;margin-bottom:3px;}
+.pe{font-size:12px;color:var(--mt2);text-align:center;margin-bottom:20px;}
+.pstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.pstat{background:var(--bg);border:1px solid var(--bd);border-radius:14px;padding:14px;text-align:center;}
+.pstat-n{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--red);}
+.pstat-l{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--mt2);}
+.fg{margin-bottom:14px;}
+.fl{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--mt2);display:block;margin-bottom:7px;}
+.fi{width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:12px 15px;font-size:13px;font-family:'Outfit',sans-serif;color:#fff;outline:none;transition:border-color .2s;}
+.fi:focus{border-color:rgba(255,45,45,.4);}
+.fi::placeholder{color:var(--mt);}
+.avpicks{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin-bottom:14px;}
+.avopt{aspect-ratio:1;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:all .2s;background:var(--s2);}
+.avopt img{width:100%;height:100%;object-fit:cover;}
+.avopt:hover{border-color:rgba(255,45,45,.4);transform:scale(1.05);}
+.avopt.sel{border-color:var(--red);box-shadow:0 0 16px rgba(255,45,45,.3);}
+.bsave{width:100%;background:var(--red);color:#fff;border:none;border-radius:12px;padding:13px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:all .2s;box-shadow:0 6px 20px rgba(255,45,45,.2);}
+.bsave:hover{background:#ff4a4a;transform:translateY(-1px);}
+.boutline{width:100%;background:transparent;color:rgba(255,255,255,.5);border:1px solid var(--bd);border-radius:12px;padding:13px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:all .2s;margin-top:8px;}
+.boutline:hover{background:var(--red2);border-color:rgba(255,45,45,.3);color:var(--red);}
+
+/* Settings */
+.srow{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--bd);}
+.srow:last-child{border-bottom:none;}
+.sinfo h4{font-size:13px;font-weight:700;margin-bottom:3px;}
+.sinfo p{font-size:11px;color:var(--mt2);}
+.tog{position:relative;width:44px;height:24px;flex-shrink:0;}
+.tog input{opacity:0;width:0;height:0;}
+.tog-sl{position:absolute;inset:0;background:var(--s3);border-radius:100px;cursor:pointer;transition:background .2s;}
+.tog-sl::before{content:'';position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform .2s;}
+.tog input:checked+.tog-sl{background:var(--red);}
+.tog input:checked+.tog-sl::before{transform:translateX(20px);}
+
+/* Info Modal */
+.imodal{max-width:760px;display:flex;overflow:hidden;padding:0;border-radius:28px;position:relative;}
+.mposter{width:260px;flex-shrink:0;}
+.mposter img{width:100%;height:100%;object-fit:cover;}
+.mbody{padding:36px;flex:1;display:flex;flex-direction:column;justify-content:center;}
+.tag{display:inline-block;background:var(--red2);border:1px solid rgba(255,45,45,.3);border-radius:7px;padding:4px 11px;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);}
+.mtitle{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:2px;line-height:1;margin:12px 0;}
+.mdesc{font-size:13px;color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:24px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+.macts{display:flex;gap:10px;}
+.mclose{position:absolute;top:14px;right:14px;}
+
+/* Player */
+.player{position:fixed;inset:0;z-index:1000;background:#000;display:none;flex-direction:column;opacity:0;transition:opacity .5s;}
+.player.open{display:flex;}
+.player.vis{opacity:1;}
+.ptop{position:absolute;top:0;left:0;right:0;z-index:10;padding:18px 24px;background:linear-gradient(to bottom,rgba(0,0,0,.8),transparent);display:flex;align-items:center;justify-content:space-between;}
+.pback{width:40px;height:40px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;transition:all .2s;}
+.pback:hover{background:var(--red);border-color:var(--red);}
+.pback svg{width:17px;height:17px;}
+.plabel{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;}
+.player video{width:100%;height:100%;object-fit:contain;}
+
+/* Toast */
+.toast{position:fixed;bottom:36px;left:50%;transform:translateX(-50%) translateY(16px);background:#fff;color:#000;border-radius:100px;padding:12px 24px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;box-shadow:0 16px 50px rgba(0,0,0,.5);z-index:2000;opacity:0;transition:all .3s cubic-bezier(.34,1.56,.64,1);pointer-events:none;white-space:nowrap;}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hthumbs{display:none;}
+  .hcont{left:32px;right:32px;}
+  .section{padding:0 32px 48px;}
+  .pwrap{padding:90px 32px 60px;}
+  .acards,.team-sec{padding-left:32px;padding-right:32px;}
+  .about-hero{padding:100px 32px 60px;}
+}
+@media(max-width:768px){
+  .nav{padding:0 16px;height:60px;}
+  .nav-links{display:none;}
+  .sw{display:none;}
+  .hbg{display:flex;}
+  .upill-name{display:none;}
+  .hero{height:80vh;min-height:460px;}
+  .hcont{left:20px;right:20px;bottom:70px;}
+  .htitle{font-size:clamp(42px,10vw,72px);}
+  .hdesc{display:none;}
+  .section{padding:0 16px 40px;}
+  .pwrap{padding:80px 16px 50px;}
+  .agrid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;}
+  .about-hero{padding:88px 16px 48px;}
+  .acards,.team-sec{padding-left:16px;padding-right:16px;}
+  .sgrid{grid-template-columns:1fr;}
+  .tgrid{grid-template-columns:repeat(2,1fr);}
+  .imodal{flex-direction:column;}
+  .mposter{width:100%;height:220px;}
+  .mbody{padding:24px;}
+  .mnav{display:none;}
+  .astats{gap:28px;}
+  .shead{flex-direction:column;align-items:flex-start;}
+  .mnav.open{display:flex;}
+}
+@media(max-width:480px){
+  .hbtns{flex-direction:column;}
+  .bplay,.bmore{justify-content:center;}
+  .avpicks{grid-template-columns:repeat(5,1fr);}
+  .astat-num{font-size:40px;}
+  .popup{border-radius:20px;}
+  .acards{grid-template-columns:1fr;}
+  .tgrid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-logo" onclick="nav('home')">
+    <div class="logo-box"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+    <span class="logo-word">Aniwave<span class="logo-dot">.</span></span>
+  </div>
+  <ul class="nav-links">
+    <li class="nl active" id="nl-home" onclick="nav('home')" data-i18n="nav_home">Home</li>
+    <li class="nl" id="nl-studios" onclick="nav('studios')" data-i18n="nav_studios">Studios</li>
+    <li class="nl" id="nl-favorites" onclick="nav('favorites')" data-i18n="nav_favorites">Favorites</li>
+    <li class="nl" id="nl-about" onclick="nav('about')" data-i18n="nav_about">About</li>
+  </ul>
+  <div class="nav-right">
+    <div class="sw"><i data-lucide="search"></i><input type="text" class="si" id="gSearch" placeholder="Search anime..."></div>
+    <button class="btn-login" id="loginBtn" data-i18n="nav_login">Login</button>
+    <div class="upill" id="upill" onclick="openProfile()">
+      <img id="navAv" src="" alt=""><span class="upill-name" id="navName">User</span>
+    </div>
+    <button class="hbg" id="hamburger" onclick="toggleMNav()"><i data-lucide="menu"></i></button>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">
+      <span id="langFlag">🇰🇭</span><span id="langLabel">ខ្មែរ</span>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mnav" id="mnav">
+  <div class="mni active" onclick="nav('home');closeMNav()" data-i18n="nav_home">Home</div>
+  <div class="mni" onclick="nav('studios');closeMNav()" data-i18n="nav_studios">Studios</div>
+  <div class="mni" onclick="nav('favorites');closeMNav()" data-i18n="nav_favorites">Favorites</div>
+  <div class="mni" onclick="nav('about');closeMNav()" data-i18n="nav_about">About</div>
+  <div class="mni" id="mProfileBtn" style="display:none" onclick="openProfile();closeMNav()" data-i18n="nav_profile">My Profile</div>
+  <div class="mni" id="mLoginBtn" onclick="doLogin();closeMNav()" data-i18n="nav_login">Login</div>
+</div>
+
+<!-- HOME VIEW -->
+<div id="view-home" class="view active">
+  <section class="hero">
+    <div class="hbg-img" id="heroBg"></div>
+    <div class="hg1"></div><div class="hg2"></div>
+    <div class="hcont">
+      <div class="hbadge"><div class="pulse"></div><span data-i18n="hero_badge">Now Streaming</span></div>
+      <h1 class="htitle" id="heroTitle">Your Next<br><span>Obsession</span></h1>
+      <p class="hdesc" id="heroDesc">Premium anime in stunning quality. No limits, no interruptions.</p>
+      <div class="hmeta">
+        <div class="hm gold"><i data-lucide="star" style="fill:currentColor;"></i><span id="heroRating">9.8</span></div>
+        <div class="hm" id="heroDurWrap"><i data-lucide="clock"></i><span id="heroDur">—</span></div>
+        <div class="hm" id="heroAudioWrap"><i data-lucide="globe"></i><span id="heroAudio">Sub + Dub</span></div>
+      </div>
+      <div class="hbtns">
+        <button class="bplay" id="heroPlay" data-i18n-after="btn_watch" data-i18n-after="btn_watch"><i data-lucide="play"></i>Watch Now</button>
+        <button class="bmore" id="heroInfo" data-i18n-after="btn_info"><i data-lucide="info"></i>More Info</button>
+      </div>
+    </div>
+    <div class="hthumbs" id="heroThumbs"></div>
+  </section>
+  <div class="section" style="margin-top:-16px;position:relative;z-index:10;">
+    <div class="shead">
+      <h2 class="stitle" data-i18n="trending_title">Trending Now</h2>
+      <div class="ftabs">
+        <button class="ftab active" onclick="filterGrid('all',this)" data-i18n="filter_all">All</button>
+        <button class="ftab" onclick="filterGrid('Series',this)" data-i18n="filter_series">Series</button>
+        <button class="ftab" onclick="filterGrid('Movie',this)" data-i18n="filter_movies">Movies</button>
+        <button class="ftab" onclick="filterGrid('OVA',this)">OVA</button>
+      </div>
+    </div>
+    <div class="agrid" id="homeGrid"></div>
+  </div>
+</div>
+
+<!-- STUDIOS VIEW -->
+<div id="view-studios" class="view">
+  <div class="pwrap">
+    <h1 class="ptitle" data-i18n="studios_title">Animation<br>Studios</h1>
+    <p class="psub" data-i18n="studios_sub">Legendary animation houses and the masterworks they've created for the world.</p>
+    <div class="sbar"><i data-lucide="search"></i><input type="text" id="studioSearch" placeholder="Search studios..."></div>
+    <div class="sgrid" id="studiosGrid"></div>
+  </div>
+</div>
+
+<!-- FAVORITES VIEW -->
+<div id="view-favorites" class="view">
+  <div class="pwrap">
+    <h1 class="ptitle" data-i18n="fav_title">My Collection</h1>
+    <p class="psub" data-i18n="fav_sub">Your personally curated anime watchlist.</p>
+    <div class="agrid" id="favGrid"></div>
+    <div class="empty" id="emptyFavs">
+      <div class="eicon"><i data-lucide="heart-off"></i></div>
+      <div class="etitle" data-i18n="fav_empty_title">Nothing Here Yet</div>
+      <div class="esub" data-i18n="fav_empty_sub">Start adding favorites from home</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT VIEW -->
+<div id="view-about" class="view">
+  <div class="about-hero">
+    <div class="abadge"><i data-lucide="zap" style="width:12px;height:12px;fill:currentColor;"></i><span data-i18n="about_badge">About Us</span></div>
+    <h1 class="atitle">We Are<br><span style="color:var(--red)">Aniwave</span></h1>
+    <p class="adesc" data-i18n="about_desc">The ultimate destination for anime lovers worldwide. Premium quality, zero compromise, pure passion for Japanese animation.</p>
+    <div class="astats">
+      <div class="astat"><div class="astat-num" id="aStatAnime">0</div><div class="astat-lbl" data-i18n="about_stat1">Anime Titles</div></div>
+      <div class="astat"><div class="astat-num" id="aStatUsers">0</div><div class="astat-lbl" data-i18n="about_stat2">Members</div></div>
+      <div class="astat"><div class="astat-num">HD</div><div class="astat-lbl" data-i18n="about_stat3">Stream Quality</div></div>
+      <div class="astat"><div class="astat-num">24/7</div><div class="astat-lbl" data-i18n="about_stat4">Availability</div></div>
+    </div>
+  </div>
+  <div class="acards">
+    <div class="acard"><div class="aicon" style="background:rgba(255,45,45,.1);"><i data-lucide="zap" style="color:var(--red);fill:var(--red);"></i></div><h3>Lightning Fast</h3><p>Optimized CDN delivery ensures your anime streams in crystal-clear HD with zero buffering, anywhere in the world.</p></div>
+    <div class="acard"><div class="aicon" style="background:rgba(59,130,246,.1);"><i data-lucide="shield" style="color:#3b82f6;"></i></div><h3>Safe & Secure</h3><p>Your data is encrypted and protected. We never sell your information or compromise your privacy.</p></div>
+    <div class="acard"><div class="aicon" style="background:rgba(16,185,129,.1);"><i data-lucide="heart" style="color:#10b981;fill:#10b981;"></i></div><h3>Built for Fans</h3><p>Created by anime enthusiasts for anime enthusiasts. Every feature is designed with the true fan in mind.</p></div>
+    <div class="acard"><div class="aicon" style="background:rgba(245,158,11,.1);"><i data-lucide="globe" style="color:#f59e0b;"></i></div><h3>Global Library</h3><p>From timeless classics to the latest seasonal hits — our library spans every genre, era, and studio.</p></div>
+    <div class="acard"><div class="aicon" style="background:rgba(139,92,246,.1);"><i data-lucide="smartphone" style="color:#8b5cf6;"></i></div><h3>Watch Anywhere</h3><p>Fully responsive on every device — desktop, tablet, or phone. Your anime, on your terms.</p></div>
+    <div class="acard"><div class="aicon" style="background:rgba(236,72,153,.1);"><i data-lucide="star" style="color:#ec4899;fill:#ec4899;"></i></div><h3>Premium Quality</h3><p>Every title is available in the highest quality with proper subtitles and multiple audio options.</p></div>
+  </div>
+  <div class="team-sec">
+    <h2 class="stitle" style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;margin-bottom:24px;">The Team</h2>
+    <div class="tgrid">
+      <div class="tcard"><div class="tav">K</div><div class="tname">Kaito Yamamoto</div><div class="trole">Founder & CEO</div></div>
+      <div class="tcard"><div class="tav">A</div><div class="tname">Aiko Tanaka</div><div class="trole">Lead Developer</div></div>
+      <div class="tcard"><div class="tav">R</div><div class="tname">Riku Sato</div><div class="trole">Design Director</div></div>
+      <div class="tcard"><div class="tav">M</div><div class="tname">Miku Hoshino</div><div class="trole">Content Curator</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE POPUP -->
+<div class="overlay" id="profOv" onclick="ovClick(event,'profOv')">
+  <div class="popup" style="max-width:440px;">
+    <div class="ph"><span class="ph-title" data-i18n="prof_title">My Account</span><button class="pclose" onclick="closeOv('profOv')"><i data-lucide="x"></i></button></div>
+    <div class="pbody">
+      <div class="ptabs">
+        <button class="ptab-btn active" onclick="setPTab('profile',this)" data-i18n="prof_tab1">Profile</button>
+        <button class="ptab-btn" onclick="setPTab('settings',this)" data-i18n="prof_tab2">Settings</button>
+        <button class="ptab-btn" onclick="setPTab('security',this)" data-i18n="prof_tab3">Security</button>
+      </div>
+      <!-- PROFILE TAB -->
+      <div id="ptab-profile">
+        <div class="av-ring"><div class="av-inner"><img id="pImg" src="" alt=""></div></div>
+        <div class="pn-big" id="pName">Username</div>
+        <div class="pe" id="pEmail">email@aniwave.com</div>
+        <div class="pstats">
+          <div class="pstat"><div class="pstat-n" id="pFavs">0</div><div class="pstat-l" data-i18n="prof_stat1">Favorites</div></div>
+          <div class="pstat"><div class="pstat-n" id="pWatched">0</div><div class="pstat-l" data-i18n="prof_stat2">Watched</div></div>
+        </div>
+        <div class="fg"><label class="fl">Choose Avatar</label><div class="avpicks" id="avPicker"></div></div>
+        <div class="fg"><label class="fl">Display Name</label><input type="text" class="fi" id="pPrefName" placeholder="Your Name"></div>
+        <button class="bsave" onclick="saveProfile()" data-i18n="prof_save">Save Changes</button>
+        <button class="boutline" onclick="doLogout()" data-i18n="prof_signout">Sign Out</button>
+      </div>
+      <!-- SETTINGS TAB -->
+      <div id="ptab-settings" style="display:none;">
+        <div class="srow"><div class="sinfo"><h4 data-i18n="set_autoplay">Autoplay Next Episode</h4><p data-i18n="set_autoplay_sub">Auto play the next episode</p></div><label class="tog"><input type="checkbox" id="stAutoplay" checked><span class="tog-sl"></span></label></div>
+        <div class="srow"><div class="sinfo"><h4 data-i18n="set_notif">Email Notifications</h4><p data-i18n="set_notif_sub">Get updates on new releases</p></div><label class="tog"><input type="checkbox" id="stNotif"><span class="tog-sl"></span></label></div>
+        <div class="srow"><div class="sinfo"><h4 data-i18n="set_subs">Subtitles by Default</h4><p data-i18n="set_subs_sub">Show subtitles when available</p></div><label class="tog"><input type="checkbox" id="stSubs" checked><span class="tog-sl"></span></label></div>
+        <div class="srow"><div class="sinfo"><h4 data-i18n="set_hd">HD Quality</h4><p data-i18n="set_hd_sub">Stream in highest quality available</p></div><label class="tog"><input type="checkbox" id="stHD" checked><span class="tog-sl"></span></label></div>
+        <div class="fg" style="margin-top:18px;"><label class="fl">Preferred Audio</label><select class="fi" style="appearance:none;cursor:pointer;"><option>Japanese (Original)</option><option>English Dub</option></select></div>
+        <button class="bsave" style="margin-top:8px;" onclick="showToast('toast_settings_saved');closeOv('profOv')" data-i18n="set_save">Save Settings</button>
+      </div>
+      <!-- SECURITY TAB -->
+      <div id="ptab-security" style="display:none;">
+        <div id="secGoogleMsg" style="display:none;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);border-radius:12px;padding:14px;margin-bottom:16px;"><p style="font-size:12px;color:#60a5fa;font-weight:600;">Account managed via Google. Change password through your Google account.</p></div>
+        <div id="secPassForm">
+          <div class="fg"><label class="fl">New Password</label><input type="password" class="fi" id="newPass" placeholder="Min. 6 characters"></div>
+          <div class="fg"><label class="fl">Confirm Password</label><input type="password" class="fi" id="confPass" placeholder="Repeat password"></div>
+          <button class="bsave" onclick="handleUpdatePassword()" data-i18n="sec_update">Update Password</button>
+        </div>
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--bd);">
+          <p style="font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mt2);margin-bottom:10px;">Danger Zone</p>
+          <button class="boutline" style="color:#ef4444;border-color:rgba(239,68,68,.2);" onclick="doLogout()" data-i18n="sec_signout_all">Sign Out of All Devices</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INFO MODAL -->
+<div class="overlay" id="infoOv" onclick="ovClick(event,'infoOv')">
+  <div class="popup imodal">
+    <div class="mposter"><img id="mImg" src="" alt=""></div>
+    <div class="mbody">
+      <span class="tag" id="mType">Series</span>
+      <h2 class="mtitle" id="mTitle">Title</h2>
+      <p class="mdesc" id="mDesc">Description</p>
+      <div class="macts">
+        <button class="bplay" id="mPlayBtn" style="flex:1;justify-content:center;" data-i18n-after="btn_watch"><i data-lucide="play"></i>Watch Now</button>
+        <button class="bmore" id="mFavBtn" style="padding:14px 16px;"><i data-lucide="heart" id="mFavIco"></i></button>
+      </div>
+    </div>
+    <button class="pclose mclose" onclick="closeOv('infoOv')"><i data-lucide="x"></i></button>
+  </div>
+</div>
+
+<!-- PLAYER -->
+<div class="player" id="player">
+  <div class="ptop">
+    <button class="pback" onclick="closePlayer()"><i data-lucide="arrow-left"></i></button>
+    <span class="plabel" id="playerTitle">Now Playing</span>
+    <div style="width:40px;"></div>
+  </div>
+  <!-- native video for direct file URLs -->
+  <video id="vid" controls style="width:100%;height:100%;object-fit:contain;display:none;"></video>
+  <!-- iframe for YouTube and other embeds -->
+  <iframe id="ytFrame" style="width:100%;height:100%;border:none;display:none;" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getFirestore, collection, onSnapshot, doc, getDoc, setDoc, updateDoc, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut, updatePassword } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+const FC={apiKey:"AIzaSyDFo8hcoCKOvbxnu7fUA3O_O8GDLwyY9YA",authDomain:"aniwave-2026.firebaseapp.com",projectId:"aniwave-2026",storageBucket:"aniwave-2026.firebasestorage.app",messagingSenderId:"239171057133",appId:"1:239171057133:web:3d2824ebdd1cbd880c23e4"};
+const app=initializeApp(FC);
+const db=getFirestore(app);
+const auth=getAuth(app);
+const gp=new GoogleAuthProvider();
+
+const AVS=["https://api.dicebear.com/7.x/avataaars/svg?seed=Felix","https://api.dicebear.com/7.x/avataaars/svg?seed=Midnight","https://api.dicebear.com/7.x/avataaars/svg?seed=Aura","https://api.dicebear.com/7.x/avataaars/svg?seed=Zoro","https://api.dicebear.com/7.x/avataaars/svg?seed=Nami","https://api.dicebear.com/7.x/avataaars/svg?seed=Goku"];
+let CU=null,animes=[],favIds=new Set(),selAv="",curF='all',watched=0;
+
+// AUTH
+onAuthStateChanged(auth,async u=>{
+  CU=u;
+  const lb=document.getElementById('loginBtn');
+  const up=document.getElementById('upill');
+  const mpb=document.getElementById('mProfileBtn');
+  const mlb=document.getElementById('mLoginBtn');
+  if(u){
+    lb.style.display='none'; up.style.display='flex'; mpb.style.display=''; mlb.style.display='none';
+    const ud=await getDoc(doc(db,"users",u.uid));
+    const d=ud.exists()?ud.data():{};
+    const av=d.avatar||u.photoURL||AVS[0];
+    const nm=d.username||u.displayName||u.email.split('@')[0];
+    selAv=av; setNav(av,nm); setProf(av,nm,u.email);
+    const isG=u.providerData.some(p=>p.providerId==='google.com');
+    document.getElementById('secGoogleMsg').style.display=isG?'':'none';
+    document.getElementById('secPassForm').style.display=isG?'none':'';
+    loadFavs();
+  } else {
+    lb.style.display=''; up.style.display='none'; mpb.style.display='none'; mlb.style.display='';
+    favIds.clear(); renderAnimes();
+  }
+});
+
+function setNav(av,nm){document.getElementById('navAv').src=av;document.getElementById('navName').innerText=nm;}
+function setProf(av,nm,email){document.getElementById('pImg').src=av;document.getElementById('pName').innerText=nm;document.getElementById('pEmail').innerText=email;document.getElementById('pPrefName').value=nm;}
+
+window.doLogin=()=>signInWithPopup(auth,gp);
+window.doLogout=()=>{signOut(auth).then(()=>{window.location.href='register.html';});};
+
+// DATA
+async function loadFavs(){
+  if(!CU)return;
+  const s=await getDoc(doc(db,"users",CU.uid));
+  if(s.exists())favIds=new Set(s.data().list||[]);
+  document.getElementById('pFavs').innerText=favIds.size;
+  renderAnimes();
+}
+
+onSnapshot(collection(db,"animes"),snap=>{
+  animes=snap.docs.map(d=>({id:d.id,...d.data()}));
+  updateHero(); renderAnimes();
+  document.getElementById('aStatAnime').innerText=animes.length;
+});
+onSnapshot(collection(db,"users"),snap=>{document.getElementById('aStatUsers').innerText=snap.size;});
+
+// HERO
+function updateHero(){
+  if(!animes.length)return;
+  setBg(animes[0]);
+  const tb=document.getElementById('heroThumbs');
+  tb.innerHTML='';
+  animes.slice(0,4).forEach((a,i)=>{
+    const d=document.createElement('div');
+    d.className='hthumb'+(i===0?' active':'');
+    d.innerHTML=`<img src="${a.image}" alt="" loading="lazy">`;
+    d.onclick=()=>{document.querySelectorAll('.hthumb').forEach(t=>t.classList.remove('active'));d.classList.add('active');setBg(a);};
+    tb.appendChild(d);
+  });
+  lucide.createIcons();
+}
+function getYTDuration(url){
+  // YouTube videos — we can't read exact duration without API key,
+  // so show a friendly label based on type
+  return null;
+}
+
+function setBg(a){
+  document.getElementById('heroBg').style.backgroundImage=`url('${a.image}')`;
+  document.getElementById('heroTitle').innerHTML=a.title;
+  document.getElementById('heroDesc').innerText=a.description||'Premium streaming on Aniwave.';
+  document.getElementById('heroPlay').onclick=()=>playAnime(a.id);
+  document.getElementById('heroInfo').onclick=()=>showInfo(a.id);
+
+  // Update dynamic meta
+  // Rating: use views as a popularity signal if available
+  const views=a.views||0;
+  const rating=views>500?'9.8':views>200?'9.2':views>50?'8.7':'8.0';
+  document.getElementById('heroRating').innerText=rating;
+
+  // Duration: use stored duration field, or detect YouTube, or fallback by type
+  let dur='—';
+  if(a.duration){
+    dur=a.duration;
+  } else if(a.url && /youtube\.com|youtu\.be/.test(a.url)){
+    dur=a.type==='Movie'?'~1h 30m':'~24m / ep';
+  } else if(a.type==='Movie'){
+    dur='~1h 30m';
+  } else if(a.type==='OVA'){
+    dur='~45m';
+  } else {
+    dur='~24m / ep';
+  }
+  document.getElementById('heroDur').innerText=dur;
+
+  // Audio
+  const audio=a.audio||'Sub + Dub';
+  document.getElementById('heroAudio').innerText=audio;
+}
+
+// GRID
+window.filterGrid=(f,btn)=>{
+  curF=f;
+  document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  renderAnimes();
+};
+function renderAnimes(){
+  const g=document.getElementById('homeGrid');g.innerHTML='';
+  animes.filter(a=>curF==='all'||a.type===curF).forEach(a=>g.appendChild(mkCard(a)));
+  lucide.createIcons();
+}
+function mkCard(a){
+  const fav=favIds.has(a.id);
+  const d=document.createElement('div');d.className='card';
+  d.innerHTML=`<div class="card-in" onclick="showInfo('${a.id}')"><img src="${a.image}" alt="${a.title}" loading="lazy"><div class="card-ov"><div class="pring"><i data-lucide="play"></i></div></div><div class="chd">HD</div><button class="fbtn" onclick="event.stopPropagation();toggleFav('${a.id}')"><i data-lucide="heart" style="${fav?'fill:var(--red);color:var(--red);':'color:#fff;'}width:13px;height:13px;"></i></button></div><div class="cinfo"><div class="ctitle">${a.title}</div><div class="cmeta"><span class="ctype">${a.type||'Series'}</span><span class="cep">24m</span></div></div>`;
+  return d;
+}
+
+// FAVS
+function renderFavs(){
+  const g=document.getElementById('favGrid'),e=document.getElementById('emptyFavs');
+  g.innerHTML='';
+  const list=animes.filter(a=>favIds.has(a.id));
+  e.style.display=list.length?'none':'block';
+  list.forEach(a=>g.appendChild(mkCard(a)));
+  lucide.createIcons();
+}
+window.toggleFav=async id=>{
+  if(!CU)return showToast('toast_login_required');
+  if(favIds.has(id))favIds.delete(id);else favIds.add(id);
+  await setDoc(doc(db,"users",CU.uid),{list:Array.from(favIds)},{merge:true});
+  document.getElementById('pFavs').innerText=favIds.size;
+  renderAnimes();
+  if(document.getElementById('view-favorites').classList.contains('active'))renderFavs();
+  showToast(favIds.has(id)?'toast_added_fav':'toast_removed_fav');
+};
+
+// INFO MODAL
+window.showInfo=id=>{
+  const a=animes.find(x=>x.id===id);if(!a)return;
+  document.getElementById('mImg').src=a.image;
+  document.getElementById('mTitle').innerText=a.title;
+  document.getElementById('mDesc').innerText=a.description||'A premium streaming exclusive on Aniwave.';
+  document.getElementById('mType').innerText=a.type||'Series';
+  document.getElementById('mPlayBtn').onclick=()=>{closeOv('infoOv');playAnime(id);};
+  const fav=favIds.has(id);
+  document.getElementById('mFavIco').style.cssText=fav?'fill:var(--red);color:var(--red);width:16px;height:16px;':'color:#fff;width:16px;height:16px;';
+  document.getElementById('mFavBtn').onclick=()=>toggleFav(id);
+  openOv('infoOv');
+};
+
+// PLAYER
+// Extract YouTube embed URL from any YT link format
+function getYTEmbed(url){
+  if(!url) return null;
+  const patterns=[
+    /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{11})/,
+    /youtube\.com\/shorts\/([\w-]{11})/
+  ];
+  for(const p of patterns){ const m=url.match(p); if(m) return `https://www.youtube.com/embed/${m[1]}?autoplay=1&rel=0`; }
+  return null;
+}
+
+window.playAnime=async id=>{
+  const a=animes.find(x=>x.id===id);if(!a)return;
+  const pl=document.getElementById('player');
+  const vid=document.getElementById('vid');
+  const ytf=document.getElementById('ytFrame');
+  document.getElementById('playerTitle').innerText=a.title;
+  pl.classList.add('open');
+  setTimeout(()=>pl.classList.add('vis'),10);
+
+  const ytUrl=getYTEmbed(a.url);
+  if(ytUrl){
+    // YouTube: use iframe
+    vid.style.display='none'; vid.src='';
+    ytf.style.display='block'; ytf.src=ytUrl;
+  } else {
+    // Direct file: use video tag
+    ytf.style.display='none'; ytf.src='';
+    vid.style.display='block'; vid.src=a.url; vid.play();
+  }
+
+  watched++; document.getElementById('pWatched').innerText=watched;
+  try{await updateDoc(doc(db,"animes",id),{views:increment(1)});}catch{}
+};
+
+window.closePlayer=()=>{
+  const pl=document.getElementById('player');
+  const vid=document.getElementById('vid');
+  const ytf=document.getElementById('ytFrame');
+  pl.classList.remove('vis');
+  setTimeout(()=>{
+    vid.pause(); vid.src=''; vid.style.display='none';
+    ytf.src=''; ytf.style.display='none';
+    pl.classList.remove('open');
+  },500);
+};
+
+// STUDIOS
+window.renderStudios=()=>{
+  const grid=document.getElementById('studiosGrid');grid.innerHTML='';
+  const studios=[
+    {n:"MAPPA Studio",t:12,c:"#ff2d2d",d:"Renowned for cinematic action: Jujutsu Kaisen, Chainsaw Man, AoT Final Season."},
+    {n:"Ufotable",t:8,c:"#3b82f6",d:"Visual effects masters behind Demon Slayer and the legendary Fate Series."},
+    {n:"Wit Studio",t:15,c:"#10b981",d:"Kings of dynamic movement: Attack on Titan, Spy x Family, Vivy."},
+    {n:"Bones",t:20,c:"#f59e0b",d:"Action legends: My Hero Academia, Fullmetal Alchemist, Mob Psycho 100."},
+    {n:"KyoAni",t:18,c:"#8b5cf6",d:"Masters of emotion: Violet Evergarden, A Silent Voice, Clannad."},
+    {n:"Trigger",t:10,c:"#ec4899",d:"Explosive style studio: Kill la Kill, Gurren Lagann, Promare."}
+  ];
+  studios.forEach(s=>{
+    const d=document.createElement('div');d.className='scard';
+    d.innerHTML=`<div class="sicon" style="background:${s.c}18;border-color:${s.c}33;color:${s.c};">${s.n[0]}</div><div class="sname">${s.n}</div><p class="sdesc">${s.d}</p><span class="spill">${s.t} Titles</span>`;
+    d.onmouseenter=()=>{d.style.borderColor=s.c+'44';d.style.transform='translateY(-4px)';d.style.boxShadow='0 20px 48px rgba(0,0,0,.4)';};
+    d.onmouseleave=()=>{d.style.borderColor='';d.style.transform='';d.style.boxShadow='';};
+    grid.appendChild(d);
+  });
+  document.getElementById('studioSearch').oninput=e=>{
+    const t=e.target.value.toLowerCase();
+    document.querySelectorAll('#studiosGrid>div').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(t)?'':'none';});
+  };
+  lucide.createIcons();
+};
+
+// PROFILE POPUP
+window.openProfile=()=>{
+  if(!CU){doLogin();return;}
+  buildAvPicker();openOv('profOv');
+};
+function buildAvPicker(){
+  const p=document.getElementById('avPicker');p.innerHTML='';
+  AVS.forEach(url=>{
+    const d=document.createElement('div');d.className='avopt'+(selAv===url?' sel':'');
+    d.innerHTML=`<img src="${url}" alt="">`;
+    d.onclick=()=>{document.querySelectorAll('.avopt').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');selAv=url;};
+    p.appendChild(d);
+  });
+}
+window.saveProfile=async()=>{
+  if(!CU)return;
+  const nm=document.getElementById('pPrefName').value||'User';
+  try{
+    await setDoc(doc(db,"users",CU.uid),{username:nm,avatar:selAv,email:CU.email,lastUpdated:new Date().toISOString()},{merge:true});
+    setNav(selAv,nm);setProf(selAv,nm,CU.email);
+    showToast('toast_profile_saved');closeOv('profOv');
+  }catch{showToast('toast_profile_error');}
+};
+window.handleUpdatePassword=async()=>{
+  const p=document.getElementById('newPass').value,c=document.getElementById('confPass').value;
+  if(!p||p.length<6)return showToast('toast_pass_short');
+  if(p!==c)return showToast('toast_pass_mismatch');
+  try{await updatePassword(CU,p);showToast('toast_pass_updated');document.getElementById('newPass').value='';document.getElementById('confPass').value='';}
+  catch{showToast('toast_pass_relogin');}
+};
+
+// PROFILE TABS
+window.setPTab=(name,btn)=>{
+  ['profile','settings','security'].forEach(t=>document.getElementById('ptab-'+t).style.display='none');
+  document.getElementById('ptab-'+name).style.display='';
+  document.querySelectorAll('.ptab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+};
+
+// NAV
+window.nav=view=>{
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+view).classList.add('active');
+  document.querySelectorAll('.nl').forEach(l=>l.classList.remove('active'));
+  const el=document.getElementById('nl-'+view);if(el)el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(view==='favorites')renderFavs();
+  if(view==='studios')renderStudios();
+};
+
+// OVERLAY
+window.openOv=id=>{document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';lucide.createIcons();};
+window.closeOv=id=>{document.getElementById(id).classList.remove('open');document.body.style.overflow='';};
+window.ovClick=(e,id)=>{if(e.target===document.getElementById(id))closeOv(id);};
+
+// SEARCH
+document.getElementById('gSearch').oninput=e=>{
+  const t=e.target.value.toLowerCase(),g=document.getElementById('homeGrid');g.innerHTML='';
+  animes.filter(a=>a.title.toLowerCase().includes(t)).forEach(a=>g.appendChild(mkCard(a)));
+  lucide.createIcons();
+};
+
+// MOBILE NAV
+window.toggleMNav=()=>document.getElementById('mnav').classList.toggle('open');
+window.closeMNav=()=>document.getElementById('mnav').classList.remove('open');
+
+// TOAST
+window.showToast=msg=>{const t=document.getElementById('toast');t.innerText=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);};
+
+lucide.createIcons();
+
+// ═══════════════════════════════════════════════
+//  i18n — Khmer / English bilingual system
+// ═══════════════════════════════════════════════
+const LANGS = {
+  en: {
+    // Nav
+    nav_home:'Home', nav_studios:'Studios', nav_favorites:'Favorites',
+    nav_about:'About', nav_login:'Login', nav_profile:'My Profile',
+    // Hero
+    hero_badge:'Now Streaming', btn_watch:'Watch Now', btn_info:'More Info',
+    // Trending
+    trending_title:'Trending Now', filter_all:'All', filter_series:'Series', filter_movies:'Movies',
+    // Studios
+    studios_title:'Animation Studios',
+    studios_sub:"Legendary animation houses and the masterworks they've created for the world.",
+    studio_search:'Search studios...',
+    // Favorites
+    fav_title:'My Collection', fav_sub:'Your personally curated anime watchlist.',
+    fav_empty_title:'Nothing Here Yet', fav_empty_sub:'Start adding favorites from home',
+    // About
+    about_badge:'About Us',
+    about_desc:'The ultimate destination for anime lovers worldwide. Premium quality, zero compromise, pure passion for Japanese animation.',
+    about_stat1:'Anime Titles', about_stat2:'Members', about_stat3:'Stream Quality', about_stat4:'Availability',
+    // About cards
+    acard1_title:'Lightning Fast', acard1_desc:'Optimized CDN delivery ensures your anime streams in crystal-clear HD with zero buffering, anywhere in the world.',
+    acard2_title:'Safe & Secure', acard2_desc:'Your data is encrypted and protected. We never sell your information or compromise your privacy.',
+    acard3_title:'Built for Fans', acard3_desc:'Created by anime enthusiasts for anime enthusiasts. Every feature is designed with the true fan in mind.',
+    acard4_title:'Global Library', acard4_desc:'From timeless classics to the latest seasonal hits — our library spans every genre, era, and studio.',
+    acard5_title:'Watch Anywhere', acard5_desc:'Fully responsive on every device — desktop, tablet, or phone. Your anime, on your terms.',
+    acard6_title:'Premium Quality', acard6_desc:'Every title is available in the highest quality with proper subtitles and multiple audio options.',
+    team_title:'The Team',
+    role_ceo:'Founder & CEO', role_dev:'Lead Developer', role_design:'Design Director', role_content:'Content Curator',
+    // Profile popup
+    prof_title:'My Account', prof_tab1:'Profile', prof_tab2:'Settings', prof_tab3:'Security',
+    prof_stat1:'Favorites', prof_stat2:'Watched',
+    choose_avatar:'Choose Avatar', display_name:'Display Name', your_name:'Your Name',
+    prof_save:'Save Changes', prof_signout:'Sign Out',
+    // Settings
+    set_autoplay:'Autoplay Next Episode', set_autoplay_sub:'Auto play the next episode',
+    set_notif:'Email Notifications', set_notif_sub:'Get updates on new releases',
+    set_subs:'Subtitles by Default', set_subs_sub:'Show subtitles when available',
+    set_hd:'HD Quality', set_hd_sub:'Stream in highest quality available',
+    pref_audio:'Preferred Audio', set_save:'Save Settings',
+    // Security
+    google_msg:'Account managed via Google. Change password through your Google account.',
+    new_pass:'New Password', confirm_pass:'Confirm Password',
+    pass_placeholder:'Min. 6 characters', repeat_placeholder:'Repeat password',
+    sec_update:'Update Password', danger_zone:'Danger Zone',
+    sec_signout_all:'Sign Out of All Devices',
+    // Info modal
+    btn_watch_now:'Watch Now',
+    // Toast messages
+    toast_login_required:'Login to save favorites!',
+    toast_added_fav:'Added to favorites!',
+    toast_removed_fav:'Removed from favorites',
+    toast_profile_saved:'Profile saved!',
+    toast_profile_error:'Error saving profile',
+    toast_pass_short:'Password too short',
+    toast_pass_mismatch:'Passwords do not match',
+    toast_pass_updated:'Password updated!',
+    toast_pass_relogin:'Error: Re-login required',
+    toast_settings_saved:'Settings saved!',
+    toast_signed_out:'Signed out',
+    // Search
+    search_placeholder:'Search anime...',
+    // Card
+    card_hd:'HD',
+  },
+  km: {
+    // Nav
+    nav_home:'ទំព័រដើម', nav_studios:'ស្ទូឌីយ៉ូ', nav_favorites:'រូបភាពចូលចិត្ត',
+    nav_about:'អំពីយើង', nav_login:'ចូល', nav_profile:'គណនីរបស់ខ្ញុំ',
+    // Hero
+    hero_badge:'កំពុងស្ទ្រីម', btn_watch:'មើលឥឡូវ', btn_info:'ព័ត៌មានបន្ថែម',
+    // Trending
+    trending_title:'កំពុងពេញនិយម', filter_all:'ទាំងអស់', filter_series:'ស៊េរី', filter_movies:'រឿងភាគ',
+    // Studios
+    studios_title:'ស្ទូឌីយ៉ូរូបភាព',
+    studios_sub:'ស្ទូឌីយ៉ូចម្លែកល្បីល្បាញ និងស្នាដៃពូកែដែលពួកគេបានបង្កើតឡើងសម្រាប់ពិភពលោក។',
+    studio_search:'ស្វែងរកស្ទូឌីយ៉ូ...',
+    // Favorites
+    fav_title:'បណ្តុំរបស់ខ្ញុំ', fav_sub:'បញ្ជីមើលអានីមេដែលបានរៀបចំដោយខ្លួនឯង។',
+    fav_empty_title:'មិនមានអ្វីនៅទីនេះ', fav_empty_sub:'ចាប់ផ្តើមបន្ថែមចំណូលចិត្តពីទំព័រដើម',
+    // About
+    about_badge:'អំពីយើង',
+    about_desc:'គោលដៅចុងក្រោយសម្រាប់អ្នកស្រឡាញ់អានីមេទូទាំងពិភពលោក។ គុណភាពខ្ពស់ គ្មានការសម្រេចចិត្ត ចិត្តស្រឡាញ់ចំពោះ anime ជប៉ុន។',
+    about_stat1:'ចំណងជើងអានីមេ', about_stat2:'សមាជិក', about_stat3:'គុណភាពស្ទ្រីម', about_stat4:'ភាពអាចរកបាន',
+    // About cards
+    acard1_title:'លឿនខ្លាំង', acard1_desc:'ការចែកចាយ CDN ដែលបានបង្កើនប្រសិទ្ធភាពធានាថាអានីមេរបស់អ្នកស្ទ្រីមក្នុង HD ច្បាស់ ដោយគ្មានការបង់ ។',
+    acard2_title:'សុវត្ថិភាព', acard2_desc:'ទិន្នន័យរបស់អ្នកត្រូវបានអ៊ិនគ្រីប និងការពារ។ យើងមិនដែលលក់ព័ត៌មានរបស់អ្នក ឬប៉ះពាល់ដល់ភាពឯកជនរបស់អ្នកឡើយ។',
+    acard3_title:'បង្កើតសម្រាប់អ្នកគាំទ្រ', acard3_desc:'បង្កើតដោយអ្នកចូលចិត្តអានីមេសម្រាប់អ្នកចូលចិត្តអានីមេ។ មុខងារគ្រប់យ៉ាងត្រូវបានរចនាដោយគិតពីអ្នកគាំទ្រពិតប្រាកដ។',
+    acard4_title:'បណ្ណាល័យពិភពលោក', acard4_desc:'ពីរឿងក្លាសិកដល់ hit ទំនើបបំផុត — បណ្ណាល័យរបស់យើងគ្របដណ្តប់គ្រប់ប្រភេទ យុគសម័យ និងស្ទូឌីយ៉ូ។',
+    acard5_title:'មើលពីគ្រប់ទីកន្លែង', acard5_desc:'ឆ្លើយតបពេញលេញនៅលើឧបករណ៍គ្រប់ប្រភេទ — កុំព្យូទ័រ ថេប្លេត ឬទូរស័ព្ទ។ អានីមេរបស់អ្នក តាមលក្ខខណ្ឌរបស់អ្នក។',
+    acard6_title:'គុណភាពខ្ពស់', acard6_desc:'ចំណងជើងគ្រប់ប្រភេទអាចរកបានក្នុងគុណភាពខ្ពស់បំផុតដែលមាន ជាមួយចំណងជើងរងត្រឹមត្រូវ និងជម្រើសអូឌីយ៉ូជាច្រើន។',
+    team_title:'ក្រុម',
+    role_ceo:'ស្ថាបនិក & នាយក', role_dev:'អ្នកអភិវឌ្ឍន៍ចម្បង', role_design:'នាយកនៃការរចនា', role_content:'អ្នករៀបចំខ្លឹមសារ',
+    // Profile popup
+    prof_title:'គណនីរបស់ខ្ញុំ', prof_tab1:'ប្រវត្តិរូប', prof_tab2:'ការកំណត់', prof_tab3:'សុវត្ថិភាព',
+    prof_stat1:'ចំណូលចិត្ត', prof_stat2:'បានមើល',
+    choose_avatar:'ជ្រើសរូបតំណាង', display_name:'ឈ្មោះបង្ហាញ', your_name:'ឈ្មោះរបស់អ្នក',
+    prof_save:'រក្សាទុកការផ្លាស់ប្តូរ', prof_signout:'ចាកចេញ',
+    // Settings
+    set_autoplay:'លេងដោយស្វ័យប្រវត្តិ', set_autoplay_sub:'លេងភាគបន្ទាប់ដោយស្វ័យប្រវត្តិ',
+    set_notif:'ការជូនដំណឹងតាមអ៊ីម៉ែល', set_notif_sub:'ទទួលការអាប់ដេតអំពីការចេញផ្សាយថ្មី',
+    set_subs:'ចំណងជើងរងដោយលំនាំដើម', set_subs_sub:'បង្ហាញចំណងជើងរងនៅពេលអាចរកបាន',
+    set_hd:'គុណភាព HD', set_hd_sub:'ស្ទ្រីមក្នុងគុណភាពខ្ពស់បំផុតដែលអាចរកបាន',
+    pref_audio:'អូឌីយ៉ូដែលពេញចិត្ត', set_save:'រក្សាទុកការកំណត់',
+    // Security
+    google_msg:'គណនីគ្រប់គ្រងតាម Google។ ផ្លាស់ប្តូរពាក្យសម្ងាត់តាមរយៈគណនី Google របស់អ្នក។',
+    new_pass:'ពាក្យសម្ងាត់ថ្មី', confirm_pass:'បញ្ជាក់ពាក្យសម្ងាត់',
+    pass_placeholder:'យ៉ាងហោចណាស់ ៦ តួអក្សរ', repeat_placeholder:'ធ្វើម្តងទៀតពាក្យសម្ងាត់',
+    sec_update:'អាប់ដេតពាក្យសម្ងាត់', danger_zone:'តំបន់គ្រោះថ្នាក់',
+    sec_signout_all:'ចាកចេញពីឧបករណ៍ទាំងអស់',
+    // Info modal
+    btn_watch_now:'មើលឥឡូវ',
+    // Toast messages
+    toast_login_required:'សូមចូលដើម្បីរក្សាទុកចំណូលចិត្ត!',
+    toast_added_fav:'បានបន្ថែមទៅចំណូលចិត្ត!',
+    toast_removed_fav:'បានដកចេញពីចំណូលចិត្ត',
+    toast_profile_saved:'បានរក្សាទុកប្រវត្តិរូប!',
+    toast_profile_error:'មានកំហុសក្នុងការរក្សាទុក',
+    toast_pass_short:'ពាក្យសម្ងាត់ខ្លីពេក',
+    toast_pass_mismatch:'ពាក្យសម្ងាត់មិនត្រូវគ្នា',
+    toast_pass_updated:'ពាក្យសម្ងាត់ត្រូវបានអាប់ដេត!',
+    toast_pass_relogin:'កំហុស: ត្រូវការចូលម្តងទៀត',
+    toast_settings_saved:'បានរក្សាទុកការកំណត់!',
+    toast_signed_out:'បានចាកចេញ',
+    // Search
+    search_placeholder:'ស្វែងរកអានីមេ...',
+    // Card
+    card_hd:'HD',
+  }
+};
+
+let curLang = localStorage.getItem('aniwave_lang') || 'en';
+
+function t(key){ return (LANGS[curLang] && LANGS[curLang][key]) || LANGS.en[key] || key; }
+
+function applyLang(){
+  // Update all data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    el.innerText = t(el.getAttribute('data-i18n'));
+  });
+
+  // Buttons with icons need special treatment (preserve icon, update text after)
+  // heroPlay
+  const hp = document.getElementById('heroPlay');
+  if(hp){ hp.innerHTML = `<i data-lucide="play"></i>${t('btn_watch')}`; }
+  const hi = document.getElementById('heroInfo');
+  if(hi){ hi.innerHTML = `<i data-lucide="info"></i>${t('btn_info')}`; }
+  const mp = document.getElementById('mPlayBtn');
+  if(mp){ mp.innerHTML = `<i data-lucide="play"></i>${t('btn_watch_now')}`; }
+
+  // Placeholders
+  const gs = document.getElementById('gSearch');
+  if(gs) gs.placeholder = t('search_placeholder');
+  const ss = document.getElementById('studioSearch');
+  if(ss) ss.placeholder = t('studio_search');
+  const pn = document.getElementById('pPrefName');
+  if(pn) pn.placeholder = t('your_name');
+  const np = document.getElementById('newPass');
+  if(np) np.placeholder = t('pass_placeholder');
+  const cp = document.getElementById('confPass');
+  if(cp) cp.placeholder = t('repeat_placeholder');
+
+  // Profile labels
+  const fla = document.querySelector('label[for-i18n="choose_avatar"]');
+  // Use querySelectorAll on fl class inside profile tab
+  const profileLabels = document.querySelectorAll('#ptab-profile .fl');
+  if(profileLabels[0]) profileLabels[0].innerText = t('choose_avatar');
+  if(profileLabels[1]) profileLabels[1].innerText = t('display_name');
+
+  // Security tab google message
+  const gm = document.querySelector('#secGoogleMsg p');
+  if(gm) gm.innerText = t('google_msg');
+  // Security labels
+  const secLabels = document.querySelectorAll('#secPassForm .fl');
+  if(secLabels[0]) secLabels[0].innerText = t('new_pass');
+  if(secLabels[1]) secLabels[1].innerText = t('confirm_pass');
+  // Danger zone label
+  const dz = document.querySelector('#ptab-security > div:last-child > p');
+  if(dz) dz.innerText = t('danger_zone');
+
+  // Settings preferred audio label
+  const paLabels = document.querySelectorAll('#ptab-settings .fl');
+  if(paLabels[0]) paLabels[0].innerText = t('pref_audio');
+
+  // About page cards — update h3 and p inside each .acard
+  const acards = document.querySelectorAll('.acard');
+  const akeys = [
+    ['acard1_title','acard1_desc'],['acard2_title','acard2_desc'],
+    ['acard3_title','acard3_desc'],['acard4_title','acard4_desc'],
+    ['acard5_title','acard5_desc'],['acard6_title','acard6_desc']
+  ];
+  acards.forEach((card,i)=>{
+    if(akeys[i]){
+      const h3=card.querySelector('h3'); if(h3) h3.innerText=t(akeys[i][0]);
+      const p=card.querySelector('p');   if(p)  p.innerText=t(akeys[i][1]);
+    }
+  });
+
+  // Team section title
+  const teamTitle = document.querySelector('.team-sec .stitle');
+  if(teamTitle) teamTitle.innerText = t('team_title');
+  // Team roles
+  const troles = document.querySelectorAll('.trole');
+  const roleKeys = ['role_ceo','role_dev','role_design','role_content'];
+  troles.forEach((el,i)=>{ if(roleKeys[i]) el.innerText=t(roleKeys[i]); });
+
+  // Lang button label
+  document.getElementById('langFlag').innerText = curLang==='km' ? '🇺🇸' : '🇰🇭';
+  document.getElementById('langLabel').innerText = curLang==='km' ? 'English' : 'ខ្មែរ';
+
+  // Re-init lucide after innerHTML changes
+  lucide.createIcons();
+}
+
+window.toggleLang = ()=>{
+  curLang = curLang==='en' ? 'km' : 'en';
+  localStorage.setItem('aniwave_lang', curLang);
+  applyLang();
+};
+
+// Override showToast to use i18n keys when a key is passed
+const _origToast = window.showToast;
+window.showToast = (msgOrKey)=>{
+  const msg = LANGS[curLang]?.[msgOrKey] || LANGS.en[msgOrKey] || msgOrKey;
+  _origToast(msg);
+};
+
+// Apply on load
+applyLang();
+
+</script>
+</body>
+</html>

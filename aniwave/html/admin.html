@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aniwave Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--red:#e63030;--ra:rgba(230,48,48,.14);--bg:#040408;--p1:#0b0b12;--p2:#111119;--p3:#18181f;--bd:rgba(255,255,255,.07);--bd2:rgba(255,255,255,.13);--dim:#3a3a55;--dim2:#52527a;}
+html,body{height:100%;font-family:'Outfit',sans-serif;background:var(--bg);color:#fff;}
+body{overflow:hidden;}
+::-webkit-scrollbar{width:3px;} ::-webkit-scrollbar-thumb{background:var(--dim);border-radius:3px;}
+img{display:block;}
+button{cursor:pointer;font-family:'Outfit',sans-serif;}
+input,select,textarea{font-family:'Outfit',sans-serif;}
+
+.app{display:flex;height:100vh;overflow:hidden;}
+
+/* SIDEBAR */
+.sb{width:240px;min-width:240px;background:var(--p1);border-right:1px solid var(--bd);display:flex;flex-direction:column;flex-shrink:0;}
+.sb-top{padding:22px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bd);flex-shrink:0;}
+.sb-ico{width:34px;height:34px;background:var(--red);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transform:rotate(5deg);}
+.sb-ico svg{width:16px;height:16px;fill:#fff;color:#fff;}
+.sb-ttl{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:3px;}
+.sb-sub{font-size:9px;font-weight:700;color:var(--dim2);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+.sb-nav{flex:1;padding:14px 10px;overflow-y:auto;}
+.sb-sec{font-size:9px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--dim);padding:0 8px;margin:14px 0 6px;}
+.sb-sec:first-child{margin-top:0;}
+.ni{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:11px;font-size:13px;font-weight:600;color:var(--dim2);cursor:pointer;transition:all .18s;margin-bottom:2px;border:1px solid transparent;background:none;width:100%;text-align:left;text-decoration:none;white-space:nowrap;}
+.ni:hover{color:#fff;background:var(--p2);border-color:var(--bd);}
+.ni.on{color:#fff;background:var(--red);border-color:rgba(230,48,48,.3);box-shadow:0 4px 16px rgba(230,48,48,.2);}
+.ni svg{width:16px;height:16px;flex-shrink:0;}
+.sb-foot{padding:12px;border-top:1px solid var(--bd);flex-shrink:0;}
+.uc{background:var(--p2);border:1px solid var(--bd);border-radius:14px;padding:12px;}
+.uc-row{display:flex;align-items:center;gap:9px;margin-bottom:10px;}
+.uc-av{width:36px;height:36px;border-radius:9px;object-fit:cover;border:2px solid rgba(230,48,48,.2);flex-shrink:0;}
+.uc-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.uc-badge{font-size:8px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);background:var(--ra);border:1px solid rgba(230,48,48,.2);border-radius:4px;padding:2px 6px;display:inline-block;margin-top:2px;}
+.btn-lo{width:100%;background:var(--p3);border:1px solid var(--bd);color:rgba(255,255,255,.5);border-radius:9px;padding:9px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.btn-lo:hover{background:var(--ra);border-color:rgba(230,48,48,.3);color:var(--red);}
+
+/* MOBILE */
+.topbar{display:none;position:fixed;top:0;left:0;right:0;z-index:200;height:56px;background:var(--p1);border-bottom:1px solid var(--bd);align-items:center;justify-content:space-between;padding:0 16px;}
+.topbar-logo{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;display:flex;align-items:center;gap:8px;}
+.hbtn{background:var(--p2);border:1px solid var(--bd);border-radius:9px;padding:8px;display:flex;align-items:center;cursor:pointer;color:#fff;}
+.hbtn svg{width:18px;height:18px;}
+.drawer{position:fixed;top:56px;left:0;bottom:0;width:240px;z-index:190;background:var(--p1);border-right:1px solid var(--bd);display:flex;flex-direction:column;transform:translateX(-100%);transition:transform .25s;overflow-y:auto;}
+.drawer.open{transform:translateX(0);}
+.drov{position:fixed;inset:0;top:56px;z-index:180;background:rgba(0,0,0,.6);display:none;}
+.drov.open{display:block;}
+
+/* MAIN */
+.main{flex:1;overflow-y:auto;min-width:0;}
+.tab{display:none;padding:32px 36px 80px;flex-direction:column;gap:22px;}
+.tab.on{display:flex;}
+
+/* PAGE HEADER */
+.ph{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.ph h1{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:3px;line-height:1;}
+.ph p{font-size:12px;color:var(--dim2);margin-top:5px;}
+.live-pip{display:flex;align-items:center;gap:6px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:100px;padding:6px 13px;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#10b981;flex-shrink:0;margin-top:4px;}
+.ldot{width:6px;height:6px;border-radius:50%;background:#10b981;animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+
+/* STAT CARDS */
+.srow{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.sc{background:var(--p1);border:1px solid var(--bd);border-radius:20px;padding:22px;position:relative;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+.sc:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(0,0,0,.4);}
+.sc::after{content:'';position:absolute;top:-24px;right:-24px;width:90px;height:90px;border-radius:50%;opacity:.06;}
+.sc:nth-child(1)::after{background:var(--red);}
+.sc:nth-child(2)::after{background:#3b82f6;}
+.sc:nth-child(3)::after{background:#10b981;}
+.sc:nth-child(4)::after{background:#f59e0b;}
+.sc-ico{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.sc-ico svg{width:16px;height:16px;}
+.sc-ico.r{background:var(--ra);color:var(--red);}
+.sc-ico.b{background:rgba(59,130,246,.12);color:#3b82f6;}
+.sc-ico.g{background:rgba(16,185,129,.12);color:#10b981;}
+.sc-ico.a{background:rgba(245,158,11,.12);color:#f59e0b;}
+.sc-lbl{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--dim2);margin-bottom:6px;}
+.sc-num{font-family:'Bebas Neue',sans-serif;font-size:38px;line-height:1;}
+.sc-tr{display:flex;align-items:center;gap:4px;font-size:10px;font-weight:700;margin-top:8px;color:#10b981;}
+.sc-tr svg{width:12px;height:12px;}
+.sc-tr.flat{color:var(--dim2);}
+
+/* CHARTS */
+.crow{display:grid;grid-template-columns:2fr 1fr;gap:16px;}
+.cc{background:var(--p1);border:1px solid var(--bd);border-radius:20px;padding:24px;}
+.cc-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:8px;}
+.cc-ttl{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;}
+.cc-badges{display:flex;align-items:center;gap:8px;}
+.lchip{display:inline-flex;align-items:center;gap:5px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:100px;padding:3px 9px;font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#10b981;}
+.lchip-d{width:5px;height:5px;border-radius:50%;background:#10b981;animation:blink 1.5s infinite;}
+.cc-sel{background:var(--p3);border:1px solid var(--bd);border-radius:8px;padding:6px 11px;font-size:11px;font-weight:700;color:rgba(255,255,255,.6);outline:none;cursor:pointer;}
+
+/* TABLE */
+.tw{background:var(--p1);border:1px solid var(--bd);border-radius:20px;overflow:hidden;}
+.tw table{width:100%;border-collapse:collapse;}
+.tw th{font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--dim2);padding:13px 18px;text-align:left;background:var(--p2);border-bottom:1px solid var(--bd);}
+.tw th.r{text-align:right;}
+.tw td{padding:12px 18px;border-bottom:1px solid var(--bd);font-size:12px;vertical-align:middle;}
+.tw tr:last-child td{border-bottom:none;}
+.tw tr:hover td{background:rgba(255,255,255,.012);}
+.av-sq{width:34px;height:34px;border-radius:8px;overflow:hidden;background:var(--p3);flex-shrink:0;}
+.av-sq img{width:100%;height:100%;object-fit:cover;}
+.th-sq{width:36px;height:50px;border-radius:8px;overflow:hidden;background:var(--p3);flex-shrink:0;}
+.th-sq img{width:100%;height:100%;object-fit:cover;}
+.rb{display:inline-block;border-radius:6px;padding:3px 8px;font-size:9px;font-weight:900;letter-spacing:1px;text-transform:uppercase;}
+.rb.admin{background:var(--ra);color:var(--red);border:1px solid rgba(230,48,48,.2);}
+.rb.user{background:var(--p2);color:var(--dim2);border:1px solid var(--bd);}
+.rb.banned{background:rgba(100,100,100,.08);color:#555;border:1px solid var(--bd);}
+.upd{display:inline-block;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:4px;padding:2px 5px;font-size:8px;font-weight:800;color:#10b981;text-transform:uppercase;letter-spacing:1px;margin-left:4px;}
+.tl{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim2);}
+.vc{display:inline-flex;align-items:center;gap:4px;background:var(--p2);border:1px solid var(--bd);border-radius:6px;padding:3px 8px;font-size:11px;font-weight:700;color:rgba(255,255,255,.4);}
+.vc svg{width:10px;height:10px;}
+.ra{display:flex;align-items:center;justify-content:flex-end;gap:5px;}
+.ia{width:28px;height:28px;border-radius:7px;border:1px solid var(--bd);background:var(--p2);color:var(--dim2);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;}
+.ia:hover{border-color:rgba(255,255,255,.15);color:#fff;}
+.ia.d:hover{background:var(--ra);border-color:rgba(230,48,48,.3);color:var(--red);}
+.ia svg{width:12px;height:12px;}
+
+/* BUTTONS */
+.btn-red{display:inline-flex;align-items:center;gap:6px;background:var(--red);color:#fff;border:none;border-radius:10px;padding:10px 18px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;box-shadow:0 4px 14px rgba(230,48,48,.2);}
+.btn-red:hover{background:#f03535;transform:translateY(-1px);}
+.btn-red svg{width:14px;height:14px;}
+.btn-w{width:100%;background:#fff;color:#000;border:none;border-radius:11px;padding:13px;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:16px;}
+.btn-w:hover{background:#eee;}
+.btn-w:disabled{opacity:.5;cursor:not-allowed;}
+.btn-r2{width:100%;background:var(--red);color:#fff;border:none;border-radius:11px;padding:13px;font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:16px;}
+.btn-r2:hover{background:#f03535;}
+.btn-r2:disabled{opacity:.5;cursor:not-allowed;}
+
+/* OVERLAY */
+.ov{position:fixed;inset:0;z-index:600;background:rgba(0,0,0,.88);backdrop-filter:blur(14px);display:none;align-items:center;justify-content:center;padding:16px;}
+.ov.open{display:flex;}
+
+/* MODAL */
+.mb{background:var(--p1);border:1px solid var(--bd2);border-radius:22px;width:100%;max-height:calc(100vh - 32px);display:flex;flex-direction:column;animation:pop .28s cubic-bezier(.34,1.56,.64,1);}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(14px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.mb-hd{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--bd);flex-shrink:0;border-radius:22px 22px 0 0;}
+.mb-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;}
+.mb-x{width:30px;height:30px;background:var(--p3);border:1px solid var(--bd);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--dim2);transition:all .2s;flex-shrink:0;}
+.mb-x:hover{background:var(--ra);color:var(--red);border-color:rgba(230,48,48,.3);}
+.mb-x svg{width:13px;height:13px;}
+.mb-body{padding:22px;overflow-y:auto;flex:1;}
+
+/* FORM */
+.fg{margin-bottom:13px;}
+.fl{display:block;font-size:9px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--dim2);margin-bottom:6px;}
+.fi{width:100%;background:var(--p3);border:1px solid var(--bd);border-radius:11px;padding:11px 13px;font-size:13px;color:#fff;outline:none;transition:border-color .2s;}
+.fi:focus{border-color:rgba(230,48,48,.45);}
+.fi::placeholder{color:var(--dim);}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+
+/* ERROR BOX */
+.errbox{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.2);border-radius:9px;padding:10px 12px;font-size:12px;color:#f87171;margin-top:8px;display:none;}
+
+/* TOAST */
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(18px);background:#fff;color:#000;border-radius:100px;padding:11px 22px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;box-shadow:0 12px 40px rgba(0,0,0,.5);z-index:9999;opacity:0;transition:all .28s cubic-bezier(.34,1.56,.64,1);pointer-events:none;white-space:nowrap;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.srow{grid-template-columns:1fr 1fr;}.crow{grid-template-columns:1fr;}}
+@media(max-width:860px){.app{flex-direction:column;}.sb{display:none;}.topbar{display:flex;}.main{padding-top:56px;}.tab{padding:20px 14px 80px;}.srow{grid-template-columns:1fr 1fr;}.fg2{grid-template-columns:1fr;}}
+@media(max-width:500px){.sc-num{font-size:28px;}.tw td,.tw th{padding:9px 10px;}}
+</style>
+</head>
+<body>
+
+<!-- MOBILE TOPBAR -->
+<div class="topbar" id="topbar">
+  <div class="topbar-logo">
+    <div class="sb-ico"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+    Aniwave
+  </div>
+  <button class="hbtn" id="menuBtn"><i data-lucide="menu"></i></button>
+</div>
+
+<div class="drov" id="drov" onclick="closeDrawer()"></div>
+
+<!-- MOBILE DRAWER -->
+<div class="drawer" id="drawer">
+  <div class="sb-nav" style="padding:14px 10px;">
+    <div class="sb-sec">Main</div>
+    <button class="ni on" data-t="dashboard" onclick="go('dashboard');closeDrawer()"><i data-lucide="layout-dashboard"></i>Overview</button>
+    <button class="ni" data-t="videos" onclick="go('videos');closeDrawer()"><i data-lucide="play-square"></i>Content Library</button>
+    <button class="ni" data-t="users" onclick="go('users');closeDrawer()"><i data-lucide="users-round"></i>Member Base</button>
+    <div class="sb-sec">External</div>
+    <a href="home.html" class="ni"><i data-lucide="monitor"></i>Live Website</a>
+  </div>
+  <div style="padding:12px;border-top:1px solid var(--bd);margin-top:auto;">
+    <div class="uc">
+      <div class="uc-row"><img class="uc-av" id="mAv" src="https://ui-avatars.com/api/?name=A&background=e63030&color=fff&bold=true"><div><div class="uc-name" id="mNm">Administrator</div><div class="uc-badge">Root</div></div></div>
+      <button class="btn-lo" onclick="doLogout()">Sign Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app">
+  <aside class="sb">
+    <div class="sb-top">
+      <div class="sb-ico"><svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <div><div class="sb-ttl">Aniwave</div><div class="sb-sub">Control Center</div></div>
+    </div>
+    <nav class="sb-nav">
+      <div class="sb-sec">Main</div>
+      <button class="ni on" data-t="dashboard" onclick="go('dashboard')"><i data-lucide="layout-dashboard"></i>Overview</button>
+      <button class="ni" data-t="videos" onclick="go('videos')"><i data-lucide="play-square"></i>Content Library</button>
+      <button class="ni" data-t="users" onclick="go('users')"><i data-lucide="users-round"></i>Member Base</button>
+      <div class="sb-sec">External</div>
+      <a href="home.html" class="ni"><i data-lucide="monitor"></i>Live Website</a>
+    </nav>
+    <div class="sb-foot">
+      <div class="uc">
+        <div class="uc-row"><img class="uc-av" id="adminAv" src="https://ui-avatars.com/api/?name=A&background=e63030&color=fff&bold=true"><div><div class="uc-name" id="adminNm">Administrator</div><div class="uc-badge">Root</div></div></div>
+        <button class="btn-lo" onclick="doLogout()">Sign Out</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <div class="tab on" id="tab-dashboard">
+      <div class="ph"><div><h1>Dashboard</h1><p>Real-time platform performance.</p></div><div class="live-pip"><div class="ldot"></div>Live</div></div>
+      <div class="srow">
+        <div class="sc"><div class="sc-ico r"><i data-lucide="video"></i></div><div class="sc-lbl">Anime Library</div><div class="sc-num" id="stV">0</div><div class="sc-tr"><i data-lucide="trending-up"></i>Live</div></div>
+        <div class="sc"><div class="sc-ico b"><i data-lucide="users"></i></div><div class="sc-lbl">Total Members</div><div class="sc-num" id="stU">0</div><div class="sc-tr"><i data-lucide="trending-up"></i>Syncing</div></div>
+        <div class="sc"><div class="sc-ico g"><i data-lucide="eye"></i></div><div class="sc-lbl">Global Views</div><div class="sc-num" id="stVw">0</div><div class="sc-tr flat"><i data-lucide="minus"></i>Stable</div></div>
+        <div class="sc"><div class="sc-ico a"><i data-lucide="heart"></i></div><div class="sc-lbl">Total Likes</div><div class="sc-num" id="stF">0</div><div class="sc-tr"><i data-lucide="trending-up"></i>Active</div></div>
+      </div>
+      <div class="crow">
+        <div class="cc">
+          <div class="cc-hd">
+            <div class="cc-badges"><span class="cc-ttl">User Acquisition</span><span class="lchip"><span class="lchip-d"></span>Real-time</span></div>
+            <select class="cc-sel" id="acqSel"><option value="3">3 Months</option><option value="6" selected>6 Months</option><option value="12">12 Months</option></select>
+          </div>
+          <div style="height:210px;"><canvas id="uChart"></canvas></div>
+        </div>
+        <div class="cc">
+          <div class="cc-hd"><span class="cc-ttl">Format Split</span></div>
+          <div style="height:180px;display:flex;align-items:center;justify-content:center;"><canvas id="tChart"></canvas></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEOS -->
+    <div class="tab" id="tab-videos">
+      <div class="ph"><div><h1>Content Library</h1><p>Manage anime entries.</p></div><button class="btn-red" onclick="openAddVid()"><i data-lucide="plus"></i>Add Content</button></div>
+      <div class="tw"><table><thead><tr><th>Entry</th><th>Type</th><th>Views</th><th class="r">Actions</th></tr></thead><tbody id="vTbody"></tbody></table></div>
+    </div>
+
+    <!-- USERS -->
+    <div class="tab" id="tab-users">
+      <div class="ph"><div><h1>Member Control</h1><p>Manage users and permissions.</p></div><button class="btn-red" onclick="openAddUser()"><i data-lucide="user-plus"></i>Add User</button></div>
+      <div class="tw"><table><thead><tr><th>Profile</th><th>Email</th><th>Role</th><th class="r">Actions</th></tr></thead><tbody id="uTbody"></tbody></table></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- VIDEO MODAL — URL only -->
+<div class="ov" id="ovVid" onclick="bgClose(event,'ovVid')">
+  <div class="mb" style="max-width:500px;">
+    <div class="mb-hd">
+      <span class="mb-title" id="vMTitle">Add Content</span>
+      <button class="mb-x" onclick="closeOv('ovVid')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="mb-body">
+      <div class="fg2">
+        <div class="fg"><label class="fl">Title *</label><input type="text" id="vTitle" class="fi" placeholder="Anime title"></div>
+        <div class="fg"><label class="fl">Type</label>
+          <select id="vType" class="fi" style="appearance:none;cursor:pointer;">
+            <option value="Series">Series</option>
+            <option value="Movie">Movie</option>
+            <option value="OVA">OVA</option>
+          </select>
+        </div>
+      </div>
+      <div class="fg"><label class="fl">Description</label><textarea id="vDesc" class="fi" rows="2" style="resize:none;" placeholder="Short description..."></textarea></div>
+      <div class="fg2">
+        <div class="fg"><label class="fl">Duration</label><input type="text" id="vDur" class="fi" placeholder="e.g. 24m / ep or 1h 30m"></div>
+        <div class="fg"><label class="fl">Audio</label><select id="vAudio" class="fi" style="appearance:none;cursor:pointer;"><option value="Sub + Dub">Sub + Dub</option><option value="Sub Only">Sub Only</option><option value="Dub Only">Dub Only</option></select></div>
+      </div>
+      <div class="fg"><label class="fl">Thumbnail Image URL</label><input type="url" id="vIUrl" class="fi" placeholder="https://example.com/poster.jpg"></div>
+      <div class="fg">
+  <label class="fl">Video URL</label>
+  <input type="url" id="vVUrl" class="fi" placeholder="https://youtube.com/watch?v=... or direct .mp4 URL">
+  <div style="margin-top:6px;font-size:10px;font-weight:600;color:#52527a;display:flex;align-items:center;gap:5px;">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    Supports YouTube, youtu.be, Shorts, or any direct video file URL
+  </div>
+</div>
+      <input type="hidden" id="vId">
+      <button type="button" class="btn-w" id="vSaveBtn" onclick="saveVid()">Save Content</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT USER MODAL -->
+<div class="ov" id="ovEditU" onclick="bgClose(event,'ovEditU')">
+  <div class="mb" style="max-width:380px;">
+    <div class="mb-hd"><span class="mb-title">Edit Member</span><button class="mb-x" onclick="closeOv('ovEditU')"><i data-lucide="x"></i></button></div>
+    <div class="mb-body">
+      <input type="hidden" id="eUID">
+      <div class="fg"><label class="fl">Username</label><input type="text" id="eUname" class="fi" placeholder="Display name"></div>
+      <div class="fg"><label class="fl">Email</label><input type="email" id="eEmail" class="fi" placeholder="user@email.com"></div>
+      <div class="fg"><label class="fl">Role</label>
+        <select id="eRole" class="fi" style="appearance:none;cursor:pointer;">
+          <option value="user">Standard Member</option>
+          <option value="admin">Site Moderator</option>
+          <option value="banned">Restricted</option>
+        </select>
+      </div>
+      <button type="button" class="btn-r2" onclick="saveEditUser()">Update Member</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD USER MODAL -->
+<div class="ov" id="ovAddU" onclick="bgClose(event,'ovAddU')">
+  <div class="mb" style="max-width:380px;">
+    <div class="mb-hd"><span class="mb-title">Add New Member</span><button class="mb-x" onclick="closeOv('ovAddU')"><i data-lucide="x"></i></button></div>
+    <div class="mb-body">
+      <div class="fg"><label class="fl">Display Name</label><input type="text" id="nuName" class="fi" placeholder="Full name"></div>
+      <div class="fg"><label class="fl">Email *</label><input type="email" id="nuEmail" class="fi" placeholder="user@email.com"></div>
+      <div class="fg"><label class="fl">Password *</label><input type="password" id="nuPass" class="fi" placeholder="Min. 6 characters"></div>
+      <div class="fg"><label class="fl">Role</label>
+        <select id="nuRole" class="fi" style="appearance:none;cursor:pointer;">
+          <option value="user">Standard Member</option>
+          <option value="admin">Site Moderator</option>
+        </select>
+      </div>
+      <div class="errbox" id="addErr"></div>
+      <button type="button" class="btn-w" id="addBtn" onclick="saveNewUser()">Create Member</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script type="module">
+import { initializeApp }
+  from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getFirestore, collection, onSnapshot, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getAuth, onAuthStateChanged, signOut, createUserWithEmailAndPassword }
+  from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+const cfg = {
+  apiKey:"AIzaSyDFo8hcoCKOvbxnu7fUA3O_O8GDLwyY9YA",
+  authDomain:"aniwave-2026.firebaseapp.com",
+  projectId:"aniwave-2026",
+  storageBucket:"aniwave-2026.firebasestorage.app",
+  messagingSenderId:"239171057133",
+  appId:"1:239171057133:web:3d2824ebdd1cbd880c23e4"
+};
+const app  = initializeApp(cfg);
+const db   = getFirestore(app);
+const auth = getAuth(app);
+
+let uc, tc, uDocs=[], uCache={}, chartN=6;
+
+/* helpers */
+const getAv = u => u.avatar || u.photoURL ||
+  `https://ui-avatars.com/api/?name=${(u.username||u.email||'U')[0].toUpperCase()}&background=e63030&color=fff&bold=true`;
+
+const toast = (msg, ok=true) => {
+  const t = document.getElementById('toast');
+  t.innerText = msg;
+  t.style.background = ok ? '#fff' : '#ef4444';
+  t.style.color      = ok ? '#000' : '#fff';
+  t.classList.add('show');
+  clearTimeout(t._t);
+  t._t = setTimeout(() => t.classList.remove('show'), 3000);
+};
+
+/* auth */
+onAuthStateChanged(auth, user => {
+  if (!user) { location.href = 'home.html'; return; }
+  onSnapshot(doc(db, 'users', user.uid), s => {
+    const d  = s.exists() ? s.data() : {};
+    const nm = d.username || user.displayName || 'Administrator';
+    const im = getAv({ ...d, photoURL: user.photoURL });
+    ['adminNm','mNm'].forEach(id => { const el=document.getElementById(id); if(el) el.innerText=nm; });
+    ['adminAv','mAv'].forEach(id => { const el=document.getElementById(id); if(el) el.src=im; });
+  });
+  initCharts();
+  syncAll();
+});
+
+window.doLogout = () => signOut(auth).then(() => location.href = 'home.html');
+
+/* tab switch */
+window.go = name => {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+  document.getElementById('tab-' + name).classList.add('on');
+  document.querySelectorAll('.ni[data-t]').forEach(n => n.classList.remove('on'));
+  document.querySelectorAll(`.ni[data-t="${name}"]`).forEach(n => n.classList.add('on'));
+};
+
+/* mobile drawer */
+window.closeDrawer = () => {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('drov').classList.remove('open');
+};
+document.getElementById('menuBtn').onclick = () => {
+  document.getElementById('drawer').classList.toggle('open');
+  document.getElementById('drov').classList.toggle('open');
+};
+
+/* overlay */
+window.openOv  = id => { document.getElementById(id).classList.add('open'); lucide.createIcons(); };
+window.closeOv = id => document.getElementById(id).classList.remove('open');
+window.bgClose = (e, id) => { if (e.target === document.getElementById(id)) closeOv(id); };
+
+/* charts */
+function initCharts() {
+  const uctx = document.getElementById('uChart').getContext('2d');
+  const g = uctx.createLinearGradient(0, 0, 0, 220);
+  g.addColorStop(0, 'rgba(230,48,48,.2)'); g.addColorStop(1, 'rgba(230,48,48,0)');
+  uc = new Chart(uctx, {
+    type: 'line',
+    data: { labels: [], datasets: [{ data: [], borderColor: '#e63030', backgroundColor: g, fill: true, tension: .4, borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: '#e63030', pointBorderColor: '#0b0b12', pointBorderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { display: false, beginAtZero: true }, x: { grid: { display: false, drawBorder: false }, ticks: { color: '#3a3a55', font: { family: 'Outfit', size: 10, weight: '700' } } } } }
+  });
+  const tctx = document.getElementById('tChart').getContext('2d');
+  tc = new Chart(tctx, {
+    type: 'doughnut',
+    data: { labels: ['Movie','Series','OVA'], datasets: [{ data: [0,0,0], backgroundColor: ['#e63030','#3b82f6','#f59e0b'], borderWidth: 3, borderColor: '#0b0b12' }] },
+    options: { responsive: true, maintainAspectRatio: false, cutout: '72%', plugins: { legend: { position: 'bottom', labels: { color: '#52527a', usePointStyle: true, padding: 14, font: { family: 'Outfit', size: 11, weight: '700' } } } } }
+  });
+  document.getElementById('acqSel').onchange = e => { chartN = +e.target.value; buildChart(uDocs); };
+}
+
+function buildChart(docs) {
+  const now = new Date(), labels = [], counts = new Array(chartN).fill(0);
+  for (let i = chartN-1; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth()-i, 1);
+    labels.push(d.toLocaleString('default', { month: 'short', year: chartN > 6 ? '2-digit' : undefined }));
+  }
+  docs.forEach(d => {
+    const u = d.data(); let ts = null;
+    if (u.createdAt?.toDate)  ts = u.createdAt.toDate();
+    else if (u.createdAt)     ts = new Date(u.createdAt);
+    else if (u.lastUpdated)   ts = new Date(u.lastUpdated);
+    if (!ts) return;
+    for (let i = 0; i < chartN; i++) {
+      const f = new Date(now.getFullYear(), now.getMonth()-(chartN-1-i), 1);
+      const t2 = new Date(f.getFullYear(), f.getMonth()+1, 1);
+      if (ts >= f && ts < t2) { counts[i]++; break; }
+    }
+  });
+  uc.data.labels = labels; uc.data.datasets[0].data = counts; uc.update('active');
+}
+
+/* sync */
+function syncAll() {
+  onSnapshot(collection(db, 'users'), snap => {
+    document.getElementById('stU').innerText = snap.size;
+    uDocs = snap.docs; buildChart(snap.docs);
+    const tb = document.getElementById('uTbody'); tb.innerHTML = ''; let favs = 0;
+    snap.forEach(d => {
+      const u = d.data(); uCache[d.id] = u; favs += (u.list?.length || 0);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><div style="display:flex;align-items:center;gap:9px;">
+          <div class="av-sq"><img src="${getAv(u)}" onerror="this.src='https://ui-avatars.com/api/?name=U&background=3a3a55&color=fff'"></div>
+          <div>
+            <div style="font-weight:700;font-size:13px;">${u.username||'Anonymous'}${(u.avatar||u.username)?'<span class="upd">Updated</span>':''}</div>
+            <div style="font-size:10px;color:var(--dim2);margin-top:1px;">UID: ${d.id.slice(0,10)}...</div>
+          </div>
+        </div></td>
+        <td style="font-size:12px;color:rgba(255,255,255,.4);">${u.email||'—'}</td>
+        <td><span class="rb ${u.role||'user'}">${u.role||'user'}</span></td>
+        <td><div class="ra">
+          <button class="ia" onclick="openEditUser('${d.id}')"><i data-lucide="pencil"></i></button>
+          <button class="ia d" onclick="delUser('${d.id}')"><i data-lucide="user-minus"></i></button>
+        </div></td>`;
+      tb.appendChild(tr);
+    });
+    document.getElementById('stF').innerText = favs;
+    lucide.createIcons();
+  });
+
+  onSnapshot(collection(db, 'animes'), snap => {
+    document.getElementById('stV').innerText = snap.size;
+    const tb = document.getElementById('vTbody'); tb.innerHTML = '';
+    let views = 0, types = { Movie:0, Series:0, OVA:0 };
+    snap.forEach(d => {
+      const v = d.data(); views += v.views||0;
+      if (types[v.type] !== undefined) types[v.type]++;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><div style="display:flex;align-items:center;gap:10px;">
+          <div class="th-sq"><img src="${v.image||''}" onerror="this.style.display='none'"></div>
+          <div style="font-weight:700;font-size:13px;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${v.title}</div>
+        </div></td>
+        <td><span class="tl">${v.type||'—'}</span></td>
+        <td><div class="vc"><i data-lucide="eye"></i>${v.views||0}</div></td>
+        <td><div class="ra">
+          <button class="ia" onclick="openEditVid('${d.id}')"><i data-lucide="pencil"></i></button>
+          <button class="ia d" onclick="delVid('${d.id}')"><i data-lucide="trash-2"></i></button>
+        </div></td>`;
+      tb.appendChild(tr);
+    });
+    document.getElementById('stVw').innerText = views;
+    if (tc) { tc.data.datasets[0].data = [types.Movie, types.Series, types.OVA]; tc.update(); }
+    lucide.createIcons();
+  });
+}
+
+/* ===== VIDEO MODAL ===== */
+function resetVidModal() {
+  document.getElementById('vTitle').value = '';
+  document.getElementById('vDesc').value  = '';
+  document.getElementById('vType').value  = 'Series';
+  document.getElementById('vIUrl').value  = '';
+  document.getElementById('vVUrl').value  = '';
+  document.getElementById('vDur').value   = '';
+  document.getElementById('vAudio').value = 'Sub + Dub';
+  document.getElementById('vId').value    = '';
+}
+
+window.openAddVid = () => {
+  resetVidModal();
+  document.getElementById('vMTitle').innerText  = 'Add Content';
+  document.getElementById('vSaveBtn').innerText = 'Save Content';
+  document.getElementById('vSaveBtn').disabled  = false;
+  openOv('ovVid');
+};
+
+window.openEditVid = async id => {
+  resetVidModal();
+  const snap = await getDoc(doc(db, 'animes', id));
+  if (!snap.exists()) return;
+  const v = snap.data();
+  document.getElementById('vId').value    = id;
+  document.getElementById('vTitle').value = v.title       || '';
+  document.getElementById('vType').value  = v.type        || 'Series';
+  document.getElementById('vDesc').value  = v.description || '';
+  document.getElementById('vIUrl').value  = v.image       || '';
+  document.getElementById('vVUrl').value  = v.url         || '';
+  document.getElementById('vDur').value   = v.duration    || '';
+  document.getElementById('vAudio').value = v.audio       || 'Sub + Dub';
+  document.getElementById('vMTitle').innerText  = 'Edit Content';
+  document.getElementById('vSaveBtn').innerText = 'Update Content';
+  document.getElementById('vSaveBtn').disabled  = false;
+  openOv('ovVid');
+};
+
+window.saveVid = async () => {
+  const btn   = document.getElementById('vSaveBtn');
+  const title = document.getElementById('vTitle').value.trim();
+  if (!title) { toast('Title is required!', false); return; }
+
+  btn.disabled = true; btn.innerText = 'Saving...';
+  try {
+    const data = {
+      title,
+      type:        document.getElementById('vType').value,
+      description: document.getElementById('vDesc').value.trim(),
+      image:       document.getElementById('vIUrl').value.trim(),
+      url:         document.getElementById('vVUrl').value.trim(),
+      duration:    document.getElementById('vDur').value.trim(),
+      audio:       document.getElementById('vAudio').value,
+      updatedAt:   serverTimestamp()
+    };
+    const id = document.getElementById('vId').value;
+    if (id) {
+      await updateDoc(doc(db, 'animes', id), data);
+      toast('Content updated!');
+    } else {
+      await addDoc(collection(db, 'animes'), { ...data, createdAt: serverTimestamp(), views: 0 });
+      toast('Content added!');
+    }
+    closeOv('ovVid');
+  } catch (err) {
+    console.error(err); toast('Error: ' + err.message, false);
+  } finally {
+    btn.disabled = false; btn.innerText = 'Save Content';
+  }
+};
+
+window.delVid = async id => {
+  if (!confirm('Delete this anime?')) return;
+  await deleteDoc(doc(db, 'animes', id)); toast('Deleted');
+};
+
+/* ===== USER MODALS ===== */
+window.openEditUser = id => {
+  const u = uCache[id] || {};
+  document.getElementById('eUID').value   = id;
+  document.getElementById('eUname').value = u.username || '';
+  document.getElementById('eEmail').value = u.email    || '';
+  document.getElementById('eRole').value  = u.role     || 'user';
+  openOv('ovEditU');
+};
+
+window.saveEditUser = async () => {
+  const id = document.getElementById('eUID').value;
+  await setDoc(doc(db, 'users', id), {
+    username: document.getElementById('eUname').value,
+    email:    document.getElementById('eEmail').value,
+    role:     document.getElementById('eRole').value
+  }, { merge: true });
+  closeOv('ovEditU'); toast('Member updated!');
+};
+
+window.delUser = async id => {
+  if (!confirm('Remove this user?')) return;
+  await deleteDoc(doc(db, 'users', id)); toast('User removed');
+};
+
+window.openAddUser = () => {
+  ['nuName','nuEmail','nuPass'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('addErr').style.display = 'none';
+  document.getElementById('addBtn').disabled = false;
+  document.getElementById('addBtn').innerText = 'Create Member';
+  openOv('ovAddU');
+};
+
+window.saveNewUser = async () => {
+  const name  = document.getElementById('nuName').value.trim();
+  const email = document.getElementById('nuEmail').value.trim();
+  const pass  = document.getElementById('nuPass').value;
+  const role  = document.getElementById('nuRole').value;
+  const errEl = document.getElementById('addErr');
+  const btn   = document.getElementById('addBtn');
+  errEl.style.display = 'none';
+  if (!email)        { errEl.innerText = 'Email is required.';           errEl.style.display='block'; return; }
+  if (pass.length<6) { errEl.innerText = 'Password min. 6 characters.'; errEl.style.display='block'; return; }
+  btn.disabled = true; btn.innerText = 'Creating...';
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    await setDoc(doc(db, 'users', cred.user.uid), {
+      username: name || email.split('@')[0], email, role, avatar: '',
+      createdAt: serverTimestamp(), list: []
+    });
+    closeOv('ovAddU'); toast('New member created!');
+  } catch (e) {
+    errEl.innerText = e.message.replace('Firebase: ','').replace(/\(.*\)/,'').trim();
+    errEl.style.display = 'block';
+  } finally {
+    btn.disabled = false; btn.innerText = 'Create Member';
+  }
+};
+
+lucide.createIcons();
+</script>
+</body>
+</html>
